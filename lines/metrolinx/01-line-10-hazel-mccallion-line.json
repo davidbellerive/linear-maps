@@ -1,0 +1,27 @@
+{
+  "id": "line-10-hazel-mccallion-line",
+  "line_name": "Line 10 - Hazel McCallion Line",
+  "years": "TBD",
+  "color": "#000000",
+  "stations": [
+    "steeles-avenue",
+    "county-court",
+    "ray-lawson",
+    "derry",
+    "courtneypark",
+    "britannia",
+    "matheson",
+    "bristol",
+    "eglinton",
+    "city-centre",
+    "robert-speck",
+    "burnhamthorpe",
+    "fairview",
+    "cooksville-go",
+    "dundas",
+    "the-queensway",
+    "north-service-road",
+    "mineola",
+    "port-credit-go"
+  ]
+}

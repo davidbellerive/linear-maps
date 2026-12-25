@@ -1,0 +1,64 @@
+{
+  "system": "Metrolinx",
+  "region": "Peel Region",
+  "network": {},
+  "stations": {
+    "bristol": {
+      "label": "Bristol"
+    },
+    "britannia": {
+      "label": "Britannia"
+    },
+    "burnhamthorpe": {
+      "label": "Burnhamthorpe"
+    },
+    "city-centre": {
+      "label": "City Centre"
+    },
+    "cooksville-go": {
+      "label": "Cooksville GO"
+    },
+    "county-court": {
+      "label": "County Court"
+    },
+    "courtneypark": {
+      "label": "Courtneypark"
+    },
+    "derry": {
+      "label": "Derry"
+    },
+    "dundas": {
+      "label": "Dundas"
+    },
+    "eglinton": {
+      "label": "Eglinton"
+    },
+    "fairview": {
+      "label": "Fairview"
+    },
+    "matheson": {
+      "label": "Matheson"
+    },
+    "mineola": {
+      "label": "Mineola"
+    },
+    "north-service-road": {
+      "label": "North Service Road"
+    },
+    "port-credit-go": {
+      "label": "Port Credit GO"
+    },
+    "ray-lawson": {
+      "label": "Ray Lawson"
+    },
+    "robert-speck": {
+      "label": "Robert Speck"
+    },
+    "steeles-avenue": {
+      "label": "Steeles Avenue"
+    },
+    "the-queensway": {
+      "label": "The Queensway"
+    }
+  }
+}

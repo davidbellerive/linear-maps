@@ -1,0 +1,85 @@
+{
+  "system": "Réseau Express Métropolitain (REM)",
+  "region": "Montréal",
+  "network": {},
+  "stations": {
+    "anse-a-lorme": {
+      "label": "Anse-à-l’Orme"
+    },
+    "bois-franc": {
+      "label": "Bois-Franc"
+    },
+    "brossard": {
+      "label": "Brossard"
+    },
+    "canora": {
+      "label": "Canora"
+    },
+    "cote-de-liesse": {
+      "label": "Côte-de-Liesse"
+    },
+    "des-sources": {
+      "label": "Des Sources"
+    },
+    "deux-montagnes": {
+      "label": "Deux-Montagnes"
+    },
+    "du-quartier": {
+      "label": "Du Quartier"
+    },
+    "du-ruisseau": {
+      "label": "Du Ruisseau"
+    },
+    "edouard-montpetit": {
+      "label": "Édouard-Montpetit"
+    },
+    "fairview-pointe-claire": {
+      "label": "Fairview-Pointe-Claire"
+    },
+    "gare-centrale": {
+      "label": "Gare centrale"
+    },
+    "grand-moulin": {
+      "label": "Grand-Moulin"
+    },
+    "griffintown-bernard-landry": {
+      "label": "Griffintown-Bernard-Landry"
+    },
+    "ile-bigras": {
+      "label": "Île-Bigras"
+    },
+    "ile-des-s-urs": {
+      "label": "Île-des-Sœurs"
+    },
+    "kirkland": {
+      "label": "Kirkland"
+    },
+    "marie-curie": {
+      "label": "Marie-Curie"
+    },
+    "mcgill": {
+      "label": "McGill"
+    },
+    "montpellier": {
+      "label": "Montpellier"
+    },
+    "panama": {
+      "label": "Panama"
+    },
+    "pierrefonds-roxboro": {
+      "label": "Pierrefonds-Roxboro"
+    },
+    "sainte-dorothee": {
+      "label": "Sainte-Dorothée"
+    },
+    "sunnybrooke": {
+      "label": "Sunnybrooke"
+    },
+    "ville-de-mont-royal": {
+      "label": "Ville-de-Mont-Royal"
+    },
+    "yul-aeroport-montreal-trudeau": {
+      "label": "YUL-Aéroport-Montréal-Trudeau"
+    }
+  }
+}

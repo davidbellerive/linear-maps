@@ -1,0 +1,26 @@
+{
+  "id": "anse-a-lorme-brossard",
+  "line_name": "Anse-à-l’Orme - Brossard",
+  "years": "TBD",
+  "color": "#3A7F73",
+  "stations": [
+    "anse-a-lorme",
+    "kirkland",
+    "fairview-pointe-claire",
+    "des-sources",
+    "bois-franc",
+    "du-ruisseau",
+    "montpellier",
+    "cote-de-liesse",
+    "ville-de-mont-royal",
+    "canora",
+    "edouard-montpetit",
+    "mcgill",
+    "gare-centrale",
+    "griffintown-bernard-landry",
+    "ile-des-s-urs",
+    "panama",
+    "du-quartier",
+    "brossard"
+  ]
+}

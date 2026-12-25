@@ -1,0 +1,14 @@
+{
+  "id": "line-3-scarborough-rt",
+  "line_name": "Line 3 - Scarborough RT",
+  "years": "1985-2023",
+  "color": "#00AEEF",
+  "stations": [
+    "kennedy",
+    "lawrence-east",
+    "ellesmere",
+    "midland",
+    "scarborough-centre",
+    "mccowan"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "line-4",
+  "line_name": "Line 4",
+  "years": "2025",
+  "color": "#0980A5",
+  "stations": [
+    "airport",
+    "uplands",
+    "south-keys"
+  ]
+}

@@ -1,10 +1,10 @@
 {
-  "id": "line1",
-  "line_name": "Line 1 — Confederation Line",
+  "id": "line-1-confederation-line",
+  "line_name": "Line 1 - Confederation Line",
   "years": "2019",
   "color": "#D30F1D",
   "stations": [
-    "tunney",
+    "tunneys-pasture",
     "bayview",
     "pimisi",
     "lyon",

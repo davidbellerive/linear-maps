@@ -1,0 +1,130 @@
+{
+  "system": "OC Transpo",
+  "region": "Ottawa",
+  "network": {},
+  "stations": {
+    "airport": {
+      "label": "Airport"
+    },
+    "algonquin": {
+      "label": "Algonquin"
+    },
+    "bayshore": {
+      "label": "Bayshore"
+    },
+    "bayview": {
+      "label": "Bayview"
+    },
+    "blair": {
+      "label": "Blair"
+    },
+    "bowesville": {
+      "label": "Bowesville"
+    },
+    "carleton": {
+      "label": "Carleton"
+    },
+    "convent-glen": {
+      "label": "Convent Glen"
+    },
+    "corso-italia": {
+      "label": "Corso Italia"
+    },
+    "cyrville": {
+      "label": "Cyrville"
+    },
+    "dows-lake": {
+      "label": "Dow’s Lake"
+    },
+    "greenboro": {
+      "label": "Greenboro"
+    },
+    "hurdman": {
+      "label": "Hurdman"
+    },
+    "iris": {
+      "label": "Iris"
+    },
+    "jeanne-darc": {
+      "label": "Jeanne d’Arc"
+    },
+    "kichi-zibi": {
+      "label": "Kichi Zìbì"
+    },
+    "lees": {
+      "label": "Lees"
+    },
+    "leitrim": {
+      "label": "Leitrim"
+    },
+    "limebank": {
+      "label": "Limebank"
+    },
+    "lincoln-fields": {
+      "label": "Lincoln Fields"
+    },
+    "lyon": {
+      "label": "Lyon"
+    },
+    "montreal": {
+      "label": "Montréal"
+    },
+    "moodie": {
+      "label": "Moodie"
+    },
+    "mooneys-bay": {
+      "label": "Mooney’s Bay"
+    },
+    "new-orchard": {
+      "label": "New Orchard"
+    },
+    "parliament": {
+      "label": "Parliament"
+    },
+    "pimisi": {
+      "label": "Pimisi"
+    },
+    "pinecrest": {
+      "label": "Pinecrest"
+    },
+    "place-dorleans": {
+      "label": "Place d’Orléans"
+    },
+    "queensview": {
+      "label": "Queensview"
+    },
+    "rideau": {
+      "label": "Rideau"
+    },
+    "sherbourne": {
+      "label": "Sherbourne"
+    },
+    "south-keys": {
+      "label": "South Keys"
+    },
+    "st-laurent": {
+      "label": "St-Laurent"
+    },
+    "tremblay": {
+      "label": "Tremblay"
+    },
+    "trim": {
+      "label": "Trim"
+    },
+    "tunneys-pasture": {
+      "label": "Tunney’s Pasture"
+    },
+    "uottawa": {
+      "label": "uOttawa"
+    },
+    "uplands": {
+      "label": "Uplands"
+    },
+    "walkley": {
+      "label": "Walkley"
+    },
+    "westboro": {
+      "label": "Westboro"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "deux-montagnes-brossard",
+  "line_name": "Deux-Montagnes - Brossard",
+  "years": "2025",
+  "color": "#034638",
+  "stations": [
+    "deux-montagnes",
+    "grand-moulin",
+    "sainte-dorothee",
+    "ile-bigras",
+    "pierrefonds-roxboro",
+    "sunnybrooke",
+    "bois-franc",
+    "du-ruisseau",
+    "montpellier",
+    "cote-de-liesse",
+    "ville-de-mont-royal",
+    "canora",
+    "edouard-montpetit",
+    "mcgill",
+    "gare-centrale",
+    "griffintown-bernard-landry",
+    "ile-des-s-urs",
+    "panama",
+    "du-quartier",
+    "brossard"
+  ]
+}
