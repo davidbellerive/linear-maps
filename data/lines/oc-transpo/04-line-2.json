@@ -1,0 +1,25 @@
+{
+  "id": "line-2",
+  "line_name": "Line 2",
+  "years": "2025",
+  "color": "#508128",
+  "stations": [
+    "bayview",
+    "corso-italia",
+    "dows-lake",
+    "carleton",
+    "mooneys-bay",
+    "walkley",
+    "greenboro",
+    "south-keys",
+    "leitrim",
+    "bowesville",
+    "limebank"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 247,
+    "baselineY": 212,
+    "paddingX": 95
+  }
+}

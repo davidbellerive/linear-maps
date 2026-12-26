@@ -1,0 +1,26 @@
+{
+  "id": "line-5-blue-line",
+  "line_name": "Line 5 - Blue Line",
+  "years": "1988",
+  "color": "#005EB8",
+  "stations": [
+    "snowdon",
+    "cote-des-neiges",
+    "universite-de-montreal",
+    "edouard-montpetit",
+    "outremont",
+    "acadie",
+    "parc",
+    "de-castelnau",
+    "jean-talon",
+    "fabre",
+    "diberville",
+    "saint-michel"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 306,
+    "baselineY": 271,
+    "paddingX": 95
+  }
+}

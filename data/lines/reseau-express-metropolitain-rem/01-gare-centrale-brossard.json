@@ -1,0 +1,19 @@
+{
+  "id": "gare-centrale-brossard",
+  "line_name": "Gare centrale - Brossard",
+  "years": "2023",
+  "color": "#84BD00",
+  "stations": [
+    "gare-centrale",
+    "ile-des-s-urs",
+    "panama",
+    "du-quartier",
+    "brossard"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 242,
+    "baselineY": 207,
+    "paddingX": 95
+  }
+}

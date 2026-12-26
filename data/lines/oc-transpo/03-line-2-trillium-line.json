@@ -1,0 +1,19 @@
+{
+  "id": "line-2-trillium-line",
+  "line_name": "Line 2 - Trillium Line",
+  "years": "2001-2020",
+  "color": "#508128",
+  "stations": [
+    "bayview",
+    "dows-lake",
+    "carleton",
+    "mooneys-bay",
+    "greenboro"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 247,
+    "baselineY": 212,
+    "paddingX": 95
+  }
+}

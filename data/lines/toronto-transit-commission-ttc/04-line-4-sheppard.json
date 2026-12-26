@@ -1,0 +1,19 @@
+{
+  "id": "line-4-sheppard",
+  "line_name": "Line 4 - Sheppard",
+  "years": "2002",
+  "color": "#834187",
+  "stations": [
+    "sheppard-yonge",
+    "bayview",
+    "bessarion",
+    "leslie",
+    "don-mills"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 263,
+    "baselineY": 228,
+    "paddingX": 95
+  }
+}

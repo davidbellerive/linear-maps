@@ -1,0 +1,358 @@
+{
+  "system": "Toronto Transit Commission (TTC)",
+  "region": "Toronto",
+  "network": {},
+  "stations": {
+    "aga-khan-park-museum": {
+      "label": "Aga Khan Park & Museum"
+    },
+    "albion": {
+      "label": "Albion"
+    },
+    "avenue": {
+      "label": "Avenue"
+    },
+    "bathurst": {
+      "label": "Bathurst"
+    },
+    "bay": {
+      "label": "Bay"
+    },
+    "bayview": {
+      "label": "Bayview"
+    },
+    "bessarion": {
+      "label": "Bessarion"
+    },
+    "birchmount": {
+      "label": "Birchmount"
+    },
+    "bloor-yonge": {
+      "label": "Bloor-Yonge"
+    },
+    "broadview": {
+      "label": "Broadview"
+    },
+    "caledonia": {
+      "label": "Caledonia"
+    },
+    "castle-frank": {
+      "label": "Castle Frank"
+    },
+    "cedarvale": {
+      "label": "Cedarvale"
+    },
+    "chaplin": {
+      "label": "Chaplin"
+    },
+    "chester": {
+      "label": "Chester"
+    },
+    "christie": {
+      "label": "Christie"
+    },
+    "college": {
+      "label": "College"
+    },
+    "coxwell": {
+      "label": "Coxwell"
+    },
+    "davisville": {
+      "label": "Davisville"
+    },
+    "don-mills": {
+      "label": "Don Mills"
+    },
+    "don-valley": {
+      "label": "Don Valley"
+    },
+    "donlands": {
+      "label": "Donlands"
+    },
+    "downsview-park": {
+      "label": "Downsview Park"
+    },
+    "driftwood": {
+      "label": "Driftwood"
+    },
+    "dufferin": {
+      "label": "Dufferin"
+    },
+    "duncanwoods": {
+      "label": "Duncanwoods"
+    },
+    "dundas": {
+      "label": "Dundas"
+    },
+    "dundas-west": {
+      "label": "Dundas West"
+    },
+    "dupont": {
+      "label": "Dupont"
+    },
+    "eglinton": {
+      "label": "Eglinton"
+    },
+    "eglinton-west": {
+      "label": "Eglinton West"
+    },
+    "ellesmere": {
+      "label": "Ellesmere"
+    },
+    "emery": {
+      "label": "Emery"
+    },
+    "fairbank": {
+      "label": "Fairbank"
+    },
+    "finch": {
+      "label": "Finch"
+    },
+    "finch-west": {
+      "label": "Finch West"
+    },
+    "forest-hill": {
+      "label": "Forest Hill"
+    },
+    "glencairn": {
+      "label": "Glencairn"
+    },
+    "golden-mile": {
+      "label": "Golden Mile"
+    },
+    "greenwood": {
+      "label": "Greenwood"
+    },
+    "hakimi-lebovic": {
+      "label": "Hakimi Lebovic"
+    },
+    "high-park": {
+      "label": "High Park"
+    },
+    "highway-407": {
+      "label": "Highway 407"
+    },
+    "humber-college": {
+      "label": "Humber College"
+    },
+    "ionview": {
+      "label": "Ionview"
+    },
+    "islington": {
+      "label": "Islington"
+    },
+    "jane": {
+      "label": "Jane"
+    },
+    "jane-and-finch": {
+      "label": "Jane and Finch"
+    },
+    "keele": {
+      "label": "Keele"
+    },
+    "keelesdale": {
+      "label": "Keelesdale"
+    },
+    "kennedy": {
+      "label": "Kennedy"
+    },
+    "king": {
+      "label": "King"
+    },
+    "kipling": {
+      "label": "Kipling"
+    },
+    "laird": {
+      "label": "Laird"
+    },
+    "lansdowne": {
+      "label": "Lansdowne"
+    },
+    "lawrence": {
+      "label": "Lawrence"
+    },
+    "lawrence-east": {
+      "label": "Lawrence East"
+    },
+    "lawrence-west": {
+      "label": "Lawrence West"
+    },
+    "leaside": {
+      "label": "Leaside"
+    },
+    "leslie": {
+      "label": "Leslie"
+    },
+    "main-street": {
+      "label": "Main Street"
+    },
+    "martin-grove": {
+      "label": "Martin Grove"
+    },
+    "mccowan": {
+      "label": "McCowan"
+    },
+    "midland": {
+      "label": "Midland"
+    },
+    "milvan-rumike": {
+      "label": "Milvan Rumike"
+    },
+    "mount-dennis": {
+      "label": "Mount Dennis"
+    },
+    "mount-olive": {
+      "label": "Mount Olive"
+    },
+    "mount-pleasant": {
+      "label": "Mount Pleasant"
+    },
+    "museum": {
+      "label": "Museum"
+    },
+    "norfinch-oakdale": {
+      "label": "Norfinch Oakdale"
+    },
+    "north-york-centre": {
+      "label": "North York Centre"
+    },
+    "oakwood": {
+      "label": "Oakwood"
+    },
+    "oconnor": {
+      "label": "O'Connor"
+    },
+    "old-mill": {
+      "label": "Old Mill"
+    },
+    "osgoode": {
+      "label": "Osgoode"
+    },
+    "ossington": {
+      "label": "Ossington"
+    },
+    "pape": {
+      "label": "Pape"
+    },
+    "pearldale": {
+      "label": "Pearldale"
+    },
+    "pharmacy": {
+      "label": "Pharmacy"
+    },
+    "pioneer-village": {
+      "label": "Pioneer Village"
+    },
+    "queen": {
+      "label": "Queen"
+    },
+    "queens-park": {
+      "label": "Queen's Park"
+    },
+    "renforth": {
+      "label": "Renforth"
+    },
+    "rosedale": {
+      "label": "Rosedale"
+    },
+    "rowntree-mills": {
+      "label": "Rowntree Mills"
+    },
+    "royal-york": {
+      "label": "Royal York"
+    },
+    "runnymede": {
+      "label": "Runnymede"
+    },
+    "scarborough-centre": {
+      "label": "Scarborough Centre"
+    },
+    "scarlett": {
+      "label": "Scarlett"
+    },
+    "sentinel": {
+      "label": "Sentinel"
+    },
+    "sheppard-west": {
+      "label": "Sheppard West"
+    },
+    "sheppard-yonge": {
+      "label": "Sheppard-Yonge"
+    },
+    "sherbourne": {
+      "label": "Sherbourne"
+    },
+    "signet-arrow": {
+      "label": "Signet Arrow"
+    },
+    "sloane": {
+      "label": "Sloane"
+    },
+    "spadina": {
+      "label": "Spadina"
+    },
+    "st-andrew": {
+      "label": "St Andrew"
+    },
+    "st-clair": {
+      "label": "St Clair"
+    },
+    "st-clair-west": {
+      "label": "St Clair West"
+    },
+    "st-george": {
+      "label": "St George"
+    },
+    "st-patrick": {
+      "label": "St Patrick"
+    },
+    "stevenson": {
+      "label": "Stevenson"
+    },
+    "summerhill": {
+      "label": "Summerhill"
+    },
+    "sunnybrook-park": {
+      "label": "Sunnybrook Park"
+    },
+    "tobermory": {
+      "label": "Tobermory"
+    },
+    "union": {
+      "label": "Union"
+    },
+    "vaughan-metropolitan-centre": {
+      "label": "Vaughan Metropolitan Centre"
+    },
+    "victoria-park": {
+      "label": "Victoria Park"
+    },
+    "warden": {
+      "label": "Warden"
+    },
+    "wellesley": {
+      "label": "Wellesley"
+    },
+    "westmore": {
+      "label": "Westmore"
+    },
+    "wilson": {
+      "label": "Wilson"
+    },
+    "woodbine": {
+      "label": "Woodbine"
+    },
+    "wynford": {
+      "label": "Wynford"
+    },
+    "york-mills": {
+      "label": "York Mills"
+    },
+    "york-university": {
+      "label": "York University"
+    },
+    "yorkdale": {
+      "label": "Yorkdale"
+    }
+  }
+}

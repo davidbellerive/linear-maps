@@ -13,10 +13,10 @@
   "LINE_STROKE": 8,
   "LINE_OUTLINE_ENABLED": false,
   "LINE_OUTLINE_WIDTH": 3,
-  "LINE_OUTLINE_COLOR": { "r": 0, "g": 0, "b": 0 },
+  "LINE_OUTLINE_COLOR": "#000000",
 
   "STATION_RADIUS": 10,
-  "STATION_OUTLINE": { "r": 0, "g": 0, "b": 0 },
+  "STATION_OUTLINE": "#000000",
   "STATION_STROKE_WIDTH": 3,
 
   "LABEL_MODE": "angled",
@@ -25,6 +25,27 @@
   "LABEL_X_NUDGE": -9,
 
   "FONT_SIZE": 17,
+
+  "MARKER_SCALE": 1.0,
+  "MARKER_FOOTER_GAP": 20,
+
+  "DRAW_CONNECTIONS": true,
+  "CONNECTION_SIZE": 18,
+  "CONNECTION_PILL_MIN_WIDTH": 26,
+  "CONNECTION_PILL_RADIUS": 4,
+  "CONNECTION_FONT_SIZE": 9,
+  "CONNECTION_Y_GAP": 6,
+  "CONNECTION_Y_SPACING": 3,
+
+  "DRAW_ICONS": true,
+  "ICON_SIZE": 18,
+  "ICON_X_GAP": 4,
+  "ICON_Y_GAP": 6,
+  "ICON_Y_SPACING": 4,
+  "ICON_MAX_PER_ROW": 3,
+  "ICON_MIN_SCALE": 0.5,
+  "ICON_MAX_SCALE": 3.0,
+
   "FONT_LABEL_NAME": "Futura-Demi",
   "FONT_TITLE_NAME": "Futura-Demi",
   "FONT_SUBTITLE_NAME": "Futura-Medium",
@@ -33,20 +54,20 @@
   "DRAW_TITLE": true,
   "TITLE_TEMPLATE": "{name}",
   "TITLE_FONT_SIZE": 44,
-  "TITLE_COLOR": { "r": 0, "g": 0, "b": 0 },
+  "TITLE_COLOR": "#000000",
   "TITLE_LEFT": 14,
   "TITLE_TOP_FROM_TOP": 14,
 
   "DRAW_SUBTITLE": true,
-  "SUBTITLE_TEMPLATE": "{system} • {id} • {years}",
+  "SUBTITLE_TEMPLATE": "{system} \u2022 {region} \u2022 {years}",
   "SUBTITLE_FONT_SIZE": 18,
-  "SUBTITLE_COLOR": { "r": 90, "g": 90, "b": 90 },
+  "SUBTITLE_COLOR": "#5A5A5A",
   "SUBTITLE_LEFT": 12,
   "SUBTITLE_TOP_FROM_TOP": 62,
 
-  "FOOTER_TEXT": "Rail Fans Canada — 2026",
+  "FOOTER_TEXT": "Rail Fans Canada \u2014 2026",
   "FOOTER_FONT_SIZE": 14,
-  "FOOTER_COLOR": { "r": 155, "g": 155, "b": 155 },
+  "FOOTER_COLOR": "#9B9B9B",
   "FOOTER_BOTTOM_MARGIN": 15,
 
   "AUTO_HEIGHT": true,
@@ -59,6 +80,7 @@
   "EXPORT_GROUP_BY_SYSTEM": true,
   "EXPORT_FILENAME_TEMPLATE": "{name} {years}",
   "EXPORT_SVG": true,
+
   "OUTLINE_TEXT_FOR_SVG": true,
   "CLOSE_AFTER_EXPORT": false
 }

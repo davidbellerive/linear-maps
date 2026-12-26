@@ -1,0 +1,208 @@
+{
+  "system": "Société de transport de Montréal (STM)",
+  "region": "Montréal",
+  "network": {},
+  "stations": {
+    "acadie": {
+      "label": "Acadie"
+    },
+    "angrignon": {
+      "label": "Angrignon"
+    },
+    "assomption": {
+      "label": "Assomption"
+    },
+    "atwater": {
+      "label": "Atwater"
+    },
+    "beaubien": {
+      "label": "Beaubien"
+    },
+    "beaudry": {
+      "label": "Beaudry"
+    },
+    "berri-uqam": {
+      "label": "Berri-UQAM"
+    },
+    "bonaventure": {
+      "label": "Bonaventure"
+    },
+    "cadillac": {
+      "label": "Cadillac"
+    },
+    "cartier": {
+      "label": "Cartier"
+    },
+    "champ-de-mars": {
+      "label": "Champ-de-Mars"
+    },
+    "charlevoix": {
+      "label": "Charlevoix"
+    },
+    "cote-des-neiges": {
+      "label": "Côte-des-Neiges"
+    },
+    "cote-sainte-catherine": {
+      "label": "Côte-Sainte-Catherine"
+    },
+    "cote-vertu": {
+      "label": "Côte-Vertu"
+    },
+    "cremazie": {
+      "label": "Crémazie"
+    },
+    "de-castelnau": {
+      "label": "De Castelnau"
+    },
+    "de-la-concorde": {
+      "label": "De la Concorde"
+    },
+    "de-la-savane": {
+      "label": "De la Savane"
+    },
+    "de-leglise": {
+      "label": "De l’Église"
+    },
+    "diberville": {
+      "label": "D’Iberville"
+    },
+    "du-college": {
+      "label": "Du Collège"
+    },
+    "edouard-montpetit": {
+      "label": "Édouard-Montpetit"
+    },
+    "fabre": {
+      "label": "Fabre"
+    },
+    "frontenac": {
+      "label": "Frontenac"
+    },
+    "georges-vanier": {
+      "label": "Georges-Vanier"
+    },
+    "guy-concordia": {
+      "label": "Guy-Concordia"
+    },
+    "henri-bourassa": {
+      "label": "Henri-Bourassa"
+    },
+    "honore-beaugrand": {
+      "label": "Honoré-Beaugrand"
+    },
+    "jarry": {
+      "label": "Jarry"
+    },
+    "jean-drapeau": {
+      "label": "Jean-Drapeau"
+    },
+    "jean-talon": {
+      "label": "Jean-Talon"
+    },
+    "jolicoeur": {
+      "label": "Jolicoeur"
+    },
+    "joliette": {
+      "label": "Joliette"
+    },
+    "langelier": {
+      "label": "Langelier"
+    },
+    "lasalle": {
+      "label": "LaSalle"
+    },
+    "laurier": {
+      "label": "Laurier"
+    },
+    "lionel-groulx": {
+      "label": "Lionel-Groulx"
+    },
+    "longueuil-universite-de-sherbrooke": {
+      "label": "Longueuil-Université-de-Sherbrooke"
+    },
+    "lucien-lallier": {
+      "label": "Lucien-L’Allier"
+    },
+    "mcgill": {
+      "label": "McGill"
+    },
+    "monk": {
+      "label": "Monk"
+    },
+    "mont-royal": {
+      "label": "Mont-Royal"
+    },
+    "montmorency": {
+      "label": "Montmorency"
+    },
+    "namur": {
+      "label": "Namur"
+    },
+    "outremont": {
+      "label": "Outremont"
+    },
+    "papineau": {
+      "label": "Papineau"
+    },
+    "parc": {
+      "label": "Parc"
+    },
+    "peel": {
+      "label": "Peel"
+    },
+    "pie-ix": {
+      "label": "Pie-IX"
+    },
+    "place-darmes": {
+      "label": "Place-d’Armes"
+    },
+    "place-des-arts": {
+      "label": "Place-des-Arts"
+    },
+    "plamondon": {
+      "label": "Plamondon"
+    },
+    "prefontaine": {
+      "label": "Préfontaine"
+    },
+    "radisson": {
+      "label": "Radisson"
+    },
+    "rosemont": {
+      "label": "Rosemont"
+    },
+    "saint-laurent": {
+      "label": "Saint-Laurent"
+    },
+    "saint-michel": {
+      "label": "Saint-Michel"
+    },
+    "sauve": {
+      "label": "Sauvé"
+    },
+    "sherbrooke": {
+      "label": "Sherbrooke"
+    },
+    "snowdon": {
+      "label": "Snowdon"
+    },
+    "square-victoria-oaci": {
+      "label": "Square-Victoria-OACI"
+    },
+    "universite-de-montreal": {
+      "label": "Université-de-Montréal"
+    },
+    "vendome": {
+      "label": "Vendôme"
+    },
+    "verdun": {
+      "label": "Verdun"
+    },
+    "viau": {
+      "label": "Viau"
+    },
+    "villa-maria": {
+      "label": "Villa-Maria"
+    }
+  }
+}
