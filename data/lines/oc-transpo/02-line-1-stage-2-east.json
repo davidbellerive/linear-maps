@@ -1,0 +1,32 @@
+{
+  "id": "line-1-stage-2-east",
+  "line_name": "Line 1 - Stage 2 East",
+  "years": "TBD",
+  "color": "#D30F1D",
+  "stations": [
+    "tunneys-pasture",
+    "bayview",
+    "pimisi",
+    "lyon",
+    "parliament",
+    "rideau",
+    "uottawa",
+    "lees",
+    "hurdman",
+    "tremblay",
+    "st-laurent",
+    "cyrville",
+    "blair",
+    "montreal",
+    "jeanne-darc",
+    "convent-glen",
+    "place-dorleans",
+    "trim"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 263,
+    "baselineY": 228,
+    "paddingX": 95
+  }
+}

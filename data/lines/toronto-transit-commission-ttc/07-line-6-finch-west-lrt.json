@@ -1,0 +1,32 @@
+{
+  "id": "line-6-finch-west-lrt",
+  "line_name": "Line 6 - Finch West LRT",
+  "years": "2025",
+  "color": "#8A999A",
+  "stations": [
+    "humber-college",
+    "westmore",
+    "martin-grove",
+    "albion",
+    "stevenson",
+    "mount-olive",
+    "rowntree-mills",
+    "pearldale",
+    "duncanwoods",
+    "milvan-rumike",
+    "emery",
+    "signet-arrow",
+    "norfinch-oakdale",
+    "jane-and-finch",
+    "driftwood",
+    "tobermory",
+    "sentinel",
+    "finch-west"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 273,
+    "baselineY": 238,
+    "paddingX": 95
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "line-1-green-line",
+  "line_name": "Line 1 - Green Line",
+  "years": "1978",
+  "color": "#009739",
+  "stations": [
+    "angrignon",
+    "monk",
+    "jolicoeur",
+    "verdun",
+    "de-leglise",
+    "lasalle",
+    "charlevoix",
+    "lionel-groulx",
+    "atwater",
+    "guy-concordia",
+    "peel",
+    "mcgill",
+    "place-des-arts",
+    "saint-laurent",
+    "berri-uqam",
+    "beaudry",
+    "papineau",
+    "frontenac",
+    "prefontaine",
+    "joliette",
+    "pie-ix",
+    "viau",
+    "assomption",
+    "cadillac",
+    "langelier",
+    "radisson",
+    "honore-beaugrand"
+  ],
+  "presentation": {
+    "width": 1500,
+    "minHeight": 282,
+    "baselineY": 247,
+    "paddingX": 95
+  }
+}

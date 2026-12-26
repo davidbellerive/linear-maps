@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.playwright/
+test-results/
+*.log
+.DS_Store
+
+# Generated previews are reproducible; keep reference SVGs tracked.
+dist/previews/
+dist/svg/
+dist/reports/
