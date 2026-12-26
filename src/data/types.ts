@@ -1,4 +1,4 @@
-import type { Icon, LabelOverride, LinePresentation, StationRegistry } from '../validation/schemas.js';
+import type { Geometry, Icon, LabelOverride, LinePresentation, StationRegistry } from '../validation/schemas.js';
 
 export interface ResolvedStation {
   readonly id: string;
@@ -20,6 +20,8 @@ export interface ResolvedLine {
   readonly network: StationRegistry['network'];
   readonly sourceFile: string;
   readonly registryFile: string;
+  readonly geometry?: Geometry;
+  readonly registryStations?: readonly ResolvedStation[];
 }
 
 export interface Network {

@@ -6,7 +6,7 @@ import { calculateLinearLayout } from '../layout/linear.js';
 import { resolveLayoutConfig } from '../config/resolve.js';
 import { FontLibrary } from '../renderers/svg/fonts.js';
 import { renderSvg } from '../renderers/svg/svg.js';
-import { loadIconAssets } from '../assets/icons.js';
+import { loadIconAssets, missingIconKeys } from '../assets/icons.js';
 import { safeFileName } from '../core/svg.js';
 
 interface CliOptions {
@@ -27,7 +27,9 @@ function parseArgs(argv: string[]): CliOptions {
   for (let index = 0; index < rest.length; index += 2) {
     const key = rest[index];
     const value = rest[index + 1];
-    if (!value || !['--region', '--system', '--line', '--out', '--root'].includes(key ?? '')) throw new Error(`Invalid argument: ${key ?? ''} ${value ?? ''}`);
+    if (!value || !['--region', '--system', '--line', '--out', '--root'].includes(key ?? '')) {
+      throw new Error(`Invalid argument: ${key ?? ''} ${value ?? ''}`);
+    }
     if (key === '--region') options.region = value;
     else if (key === '--system') options.system = value;
     else if (key === '--line') options.line = value;
@@ -46,9 +48,15 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   }
   const fonts = new FontLibrary(path.join(options.rootDir, 'assets', 'fonts'));
   const icons = await loadIconAssets(options.rootDir);
+  const availableIcons = new Set(icons.keys());
+  for (const line of network.lines) {
+    for (const station of line.registryStations ?? line.stations) {
+      for (const key of missingIconKeys(station.icons, icons)) {
+        console.warn(`Warning: missing icon asset '${key}' for station '${station.id}'; skipping`);
+      }
+    }
+  }
   const outDir = path.resolve(options.outDir ?? path.join(options.rootDir, 'dist', 'svg'));
-  // Remove stale previews so a filtered or renamed run cannot leave misleading
-  // output behind. Never permit the production reference directory as output.
   const productionDir = path.join(options.rootDir, 'rfc-maps');
   if (outDir === productionDir || outDir.startsWith(`${productionDir}${path.sep}`) || outDir === options.rootDir) {
     throw new Error(`Refusing to write generated SVGs to protected directory '${outDir}'`);
@@ -57,8 +65,17 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   await mkdir(outDir, { recursive: true });
   const outputFiles: string[] = [];
   for (const line of network.lines) {
-    const layout = calculateLinearLayout(line, fonts, resolveLayoutConfig(line.presentation));
-    const svg = renderSvg(layout, fonts, { title: `${line.system} — ${line.name}`, lineColor: line.color, icons });
+    const layout = calculateLinearLayout(
+      line,
+      fonts,
+      resolveLayoutConfig(line.presentation),
+      { availableIcons },
+    );
+    const svg = renderSvg(layout, fonts, {
+      title: `${line.system} — ${line.name}`,
+      lineColor: line.color,
+      icons,
+    });
     const relativeSystem = safeFileName(line.system);
     const filename = `${safeFileName(line.name)}${line.years ? ` ${safeFileName(line.years)}` : ''}.svg`;
     const destination = path.join(outDir, relativeSystem, filename);
