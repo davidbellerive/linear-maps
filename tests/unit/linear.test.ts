@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { calculateLinearLayout, defaultLinearConfig, type TextMeasurer } from '../../src/layout/linear.js';
 import { calculateLinearGeometry } from '../../src/geometry/linear.js';
+import { resolveLayoutConfig } from '../../src/config/resolve.js';
 import type { ResolvedLine } from '../../src/data/types.js';
 
 const measure: TextMeasurer = {
@@ -33,6 +34,19 @@ describe('linear geometry and layout', () => {
     expect(layout.contentBounds.top).toBeGreaterThanOrEqual(0);
     expect(layout.contentBounds.bottom).toBeLessThan(layout.footer.bounds.top);
     expect(layout.footer.bounds.bottom).toBeLessThanOrEqual(layout.height);
+  });
+
+  it('applies presentation offsets once and gives explicit rotation precedence', () => {
+    const presented: ResolvedLine = {
+      ...line,
+      stations: [...line.stations, { id: 'c', labels: ['Gamma'], connections: [], icons: [], overrides: {} }],
+      presentation: { labelMode: 'vertical', labelTilt: 20, labelRotation: 30, labelXOffset: 7, labelYOffset: 11 },
+    };
+    const layout = calculateLinearLayout(presented, measure, resolveLayoutConfig(presented.presentation));
+    const label = layout.labels[1]!;
+    expect(label.position.x).toBe(layout.stations[1]!.x + defaultLinearConfig.labelXOffset + 7);
+    expect(label.position.y).toBe(layout.baseline.y - defaultLinearConfig.stationRadius - defaultLinearConfig.labelClearance + 11);
+    expect(label.rotation).toBe(30);
   });
 
   it('is deterministic', () => {

@@ -59,7 +59,7 @@ export function calculateLinearLayout(line: ResolvedLine, measure: TextMeasurer,
   const stations = Array.from({ length: count }, (_, i) => ({ x: left + i * (right - left) / (count - 1), y: config.baselineY }));
   const labels: LabelLayout[] = line.stations.map((station, i) => {
     const lines = station.overrides.labels ?? station.labels; if (!lines.length) throw new Error(`Station '${station.id}' has no labels`);
-    const rotation = station.overrides.rotation ?? (p.labelMode === 'vertical' ? 90 : p.labelMode === 'horizontal' ? 0 : config.labelRotation + (p.labelTilt ?? 0));
+    const rotation = station.overrides.rotation ?? p.labelRotation ?? (p.labelMode === 'vertical' ? 90 : p.labelMode === 'horizontal' ? 0 : config.labelRotation + (p.labelTilt ?? 0));
     const position = { x: stations[i]!.x + config.labelXOffset + (p.labelXOffset ?? 0) + (station.overrides.xOffset ?? 0), y: config.baselineY - config.stationRadius - config.labelClearance + config.labelYOffset + (p.labelYOffset ?? 0) + (station.overrides.yOffset ?? 0) };
     return { stationId: station.id, lines, fontSize: config.labelFontSize, lineHeight: config.labelLineHeight, position, rotation, scaleX: LABEL_SCALE_X, scaleY: LABEL_SCALE_Y, bounds: labelBounds(lines, position, rotation, measure, config) };
   });

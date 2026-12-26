@@ -15,9 +15,6 @@ export function resolveLayoutConfig(presentation: LinePresentation = {}): Linear
     labelFontSize: presentation.labelFontSize ?? defaultLayoutConfig.labelFontSize,
     labelLineHeight: presentation.labelLineHeight ?? defaultLayoutConfig.labelLineHeight,
     labelClearance: presentation.labelClearance ?? defaultLayoutConfig.labelClearance,
-    labelRotation: presentation.labelRotation ?? (presentation.labelMode === 'vertical' ? 90 : presentation.labelMode === 'horizontal' ? 0 : defaultLayoutConfig.labelRotation + (presentation.labelTilt ?? 0)),
-    labelXOffset: (presentation.labelXOffset ?? 0) + defaultLayoutConfig.labelXOffset,
-    labelYOffset: (presentation.labelYOffset ?? 0) + defaultLayoutConfig.labelYOffset,
     connectionSize: presentation.connectionSize ?? defaultLayoutConfig.connectionSize,
     iconSize: presentation.iconSize ?? defaultLayoutConfig.iconSize,
   };

@@ -1,27 +1,264 @@
 # Data specification
 
-## Layout
+## Scope and status
 
-`data/lines/<system>/stations.json` defines `system`, `region`, `network`, and `stations`. Other JSON files in that directory define lines. A line contains:
+The active TypeScript renderer reads JSON only from `data/lines/`. It does not read CSV, the archived Illustrator configuration, or production SVGs while generating a map.
+
+The schema and the renderer are documented separately where they differ. In particular, a field can be accepted by Zod but still be reserved for a future renderer. The tables below identify those fields rather than implying that every accepted field currently changes the SVG.
+
+The active renderer supports one straight, horizontal route per line file. Branching, shared trunks, angled route geometry, lane offsets, and `geometry.json` processing are not implemented.
+
+## Directory layout and discovery
+
+```text
+data/lines/
+  <system-folder>/
+    stations.json       Required system registry
+    <line-file>.json    One or more line definitions
+```
+
+- System folders are discovered in sorted order. Each folder must contain `stations.json`.
+- Every other `.json` file in a system folder is treated as a line file, except `geometry.json`.
+- `geometry.json` is currently ignored by the loader. It has no active schema and does not enable branching.
+- Line IDs must be unique across the loaded dataset.
+- A line must reference at least two station IDs, and a station ID cannot occur more than once in one line.
+- Station and network IDs use the identifier rules below.
+
+### Identifiers and colours
+
+Identifiers are trimmed strings of 1 to 160 characters. They must start with an ASCII letter or number and may then contain ASCII letters, numbers, dots, underscores, and hyphens. For example, `line-1`, `station.a`, and `bus_rapid` are valid; labels containing spaces are not valid IDs.
+
+Colours must match `#RRGGBB`, with six hexadecimal digits. The loader normalizes line colours to uppercase for rendering.
+
+Unknown fields are rejected by the strict Zod schemas. JSON parse errors and schema errors include the source filename and field path.
+
+## `stations.json`
+
+Each system registry has this shape:
+
+```json
+{
+  "system": "OC Transpo",
+  "region": "Ottawa",
+  "network": {
+    "line-1": {
+      "label": "Line 1",
+      "short_label": "1",
+      "color": "#D30F1D"
+    }
+  },
+  "stations": {
+    "bayview": {
+      "label": "Bayview",
+      "label2": "Bayview station",
+      "connections": ["line-1"],
+      "icons": ["bus", { "key": "airport", "scale": 1.5 }]
+    }
+  }
+}
+```
+
+### Registry fields
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `id` | string | yes | Stable unique line identifier |
-| `line_name` | string | yes | Display name and default filename stem |
-| `years` | string | no | Years or `TBD`; defaults to empty |
-| `color` | string | yes | Six-digit `#RRGGBB` route colour |
-| `stations` | array of IDs | yes | Ordered station IDs; at least two, no duplicates |
-| `system`, `region` | string | no | Must match the registry when present |
-| `presentation` | object | no | Per-line rendering overrides |
+| `system` | non-empty string | yes | System or operator name used in templates and output grouping |
+| `region` | non-empty string | yes | Region or city name used in templates |
+| `network` | object | no | Connection definitions keyed by network ID; defaults to `{}` |
+| `stations` | object | yes | Station definitions keyed by stable station ID |
 
-Station definitions support `label`, optional `label2`, optional `labels`, `connections`, and `icons`. Use `labels` for explicit lines or `~` for manual line breaks. Connection IDs must exist in the registry `network`; each network entry has `label`, `color`, and optional `short_label` (at most two characters).
+### Network entries
 
-Icons are strings or `{ "key": "...", "scale": 1 }` objects. Assets, when used, live in `assets/icons/` and are embedded as data URLs.
+Each `network` value is a strict object:
 
-## Presentation
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `label` | non-empty string | yes | Full label for a connection pill |
+| `short_label` | string, at most 2 characters | no | Short label for a circular connection marker |
+| `color` | `#RRGGBB` string | yes | Marker fill colour |
 
-Supported overrides include `width`, `minHeight`, `baselineY`, `paddingX`, `labelMode` (`angled`, `vertical`, `horizontal`), `labelTilt`, `labelRotation`, `labelFontSize`, `labelLineHeight`, `labelClearance`, `labelXOffset`, `labelYOffset`, `lineStroke`, `stationRadius`, `stationStroke`, `connectionSize`, `iconSize`, `titleTemplate`, `subtitleTemplate`, `footerText`, `showTitle`, `showSubtitle`, `showFooter`, `showConnections`, and `showIcons`.
+A connection with a non-empty `short_label` is rendered as a circle. Without one, it is rendered as a rounded pill using `label`. The current line's own ID is removed from its station connection list at layout time. Other unknown connection IDs are rejected while loading.
 
-Templates support `{system}`, `{region}`, `{name}`, and `{years}`. Station-specific overrides live at `presentation.labels.<station-id>` and support `labels`, `rotation`, `xOffset`, and `yOffset`.
+### Station definitions
 
-The checked-in presentation dimensions are calibration values from the immutable reference SVGs. They are data, not a dependency on Illustrator or on reading `rfc-maps` at render time.
+Each station value is a strict object:
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `label` | non-empty string | yes | Primary station name |
+| `label2` | non-empty string | no | Secondary name, normally a bilingual or secondary row |
+| `labels` | non-empty array of non-empty strings | no | Explicit source rows; takes precedence over `label2` |
+| `connections` | array of network IDs | no | Transfer targets shown below the station |
+| `icons` | array of icon entries | no | Pictograms shown below connections or the station |
+
+#### Label rows
+
+Without `labels`, the source rows are `label` followed by `label2` when present. When `labels` is present, its first entry must equal `label` after trimming; `label2` is not appended in that form.
+
+For registry labels, each source string is split on `~`. The pieces are trimmed and empty pieces are discarded. This provides manual row breaks:
+
+```json
+{
+  "label": "Parliament~Parlement",
+  "label2": "Central~Station"
+}
+```
+
+This produces four rows: `Parliament`, `Parlement`, `Central`, and `Station`. Raw carriage returns and newlines in the effective registry label rows are rejected; use `~` or the `labels` array instead.
+
+There is no automatic word wrapping or automatic decision about how many rows a station should use. Editors choose the rows explicitly. A per-line override can replace the resolved rows with `presentation.labels.<station-id>.labels`; override arrays are already row arrays and do not undergo the registry's `~` splitting step.
+
+#### Icon entries
+
+An icon is either a non-empty string or a strict object:
+
+```json
+[
+  "bus",
+  { "key": "airport", "scale": 1.5 },
+  { "key": "ferry" }
+]
+```
+
+`scale` must be a positive finite number and defaults to `1`. The active JSON format does not parse the legacy pipe-delimited station syntax or inline `{key:scale}` station suffixes.
+
+Icon files are read from `assets/icons/` with extensions `.svg`, `.png`, `.jpg`, and `.jpeg`. The filename without its extension is the asset key. Files are embedded as base64 data URLs, so generated SVGs do not need to fetch icon files at runtime.
+
+The loader currently rejects two different asset extensions with the same key instead of choosing one. It also fails generation when a referenced icon has no asset; it does not warn and skip missing icons. SVG-first fallback between multiple files with the same key is therefore not yet implemented.
+
+### Archived format boundary
+
+The files in `references/illustrator/` describe the inactive Illustrator/JSON implementation. They are reference material, not additional active input formats. In particular:
+
+- The active loader requires `stations.json` for every system folder; it does not implement the archived flat-folder or no-registry legacy mode.
+- Active line `stations` values are arrays of registry IDs, not pipe-delimited station tokens or plain display labels.
+- Active icon metadata uses the JSON string/object forms above, not the legacy `StationName{icon:scale}` syntax.
+- The archived template tokens `{id}` and `{years_paren}` are not implemented in the active title or subtitle templates. Use `{name}` and `{years}` as documented above.
+- The archived global configuration file and its CSV-based workflow are not read by the TypeScript renderer.
+
+## Line files
+
+A line file has this shape:
+
+```json
+{
+  "id": "line-1",
+  "line_name": "Line 1 - Confederation Line",
+  "years": "2019",
+  "color": "#D30F1D",
+  "stations": ["tunneys-pasture", "bayview", "pimisi"],
+  "system": "OC Transpo",
+  "region": "Ottawa",
+  "presentation": {
+    "width": 1500,
+    "minHeight": 263,
+    "baselineY": 228,
+    "paddingX": 95
+  }
+}
+```
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | identifier | yes | Stable line identifier and default connection ID |
+| `line_name` | non-empty string | yes | Display name and default filename stem |
+| `years` | string | no | Years, a range, or `TBD`; defaults to an empty string |
+| `color` | `#RRGGBB` string | yes | Route stroke colour |
+| `stations` | array of station IDs | yes | Ordered route; at least two unique IDs |
+| `system` | string | no | Must exactly match the registry `system` when present |
+| `region` | string | no | Must exactly match the registry `region` when present |
+| `presentation` | object | no | Per-line rendering settings |
+
+`system` and `region` are inherited from the registry when omitted. The registry, rather than the line file, supplies station labels, connections, icons, and network definitions.
+
+## `presentation`
+
+All presentation fields are optional and the object is strict. Numeric values must be finite; the table below states additional positivity or non-negativity constraints.
+
+### Canvas and route
+
+| Field | Type | Default | Current behavior |
+|---|---|---:|---|
+| `width` | positive number | `1500` | SVG width and viewBox width |
+| `minHeight` | positive number | `263` | Minimum SVG height; content can increase it |
+| `paddingX` | non-negative number | `95` | Horizontal space before the first and after the last station |
+| `baselineY` | number | `228` | Provisional route Y coordinate; the layout may shift content vertically |
+| `lineStroke` | positive number | `8` | Route stroke width |
+| `stationRadius` | positive number | `10` | Station circle radius |
+| `stationStroke` | non-negative number | `3` | Station circle stroke width |
+| `terminalPadding` | non-negative number | no effect | **Reserved:** accepted by the schema but not currently used |
+
+The usable route must be at least 200 SVG units wide after applying `paddingX`. Stations are evenly spaced. The first and last station may move inward only when their label bounds would cross a 12-unit canvas margin; this is automatic terminal adjustment, not `terminalPadding`.
+
+### Labels
+
+| Field | Type | Default | Current behavior |
+|---|---|---:|---|
+| `labelMode` | `angled`, `vertical`, or `horizontal` | `angled` | Selects the default label rotation |
+| `labelTilt` | number | `0` | Tilts the default angled rotation |
+| `labelRotation` | number | mode-derived: `-75` angled, `90` vertical, `0` horizontal | Explicit rotation; takes precedence over the mode-derived rotation |
+| `labelFontSize` | positive number | `17` | Station label font size |
+| `labelLineHeight` | positive number | `20` | Vertical distance between label rows before the renderer's vertical scale |
+| `labelClearance` | non-negative number | `5` | Space between the station marker and the label anchor |
+| `labelXOffset` | number | `0` | Added to the base horizontal adjustment of `-9` |
+| `labelYOffset` | number | `0` | Added to the base vertical adjustment |
+
+Station-specific overrides are stored at `presentation.labels.<station-id>`:
+
+| Override | Type | Current behavior |
+|---|---|---|
+| `labels` | non-empty array of strings | Replaces the station's resolved rows for this line |
+| `rotation` | number | Overrides the line's label rotation |
+| `xOffset` | number | Adds a station-specific horizontal adjustment |
+| `yOffset` | number | Adds a station-specific vertical adjustment |
+| `position` | `above` or `below` | **Reserved:** accepted by the schema but not currently used; labels remain above the route |
+
+Labels are converted to outlines and rotated as a group. The layout calculates their bounds, but it does not perform automatic collision avoidance between labels, markers, or other stations.
+
+### Title, subtitle, and footer
+
+| Field | Type | Default | Current behavior |
+|---|---|---|---|
+| `titleTemplate` | string | `line_name` | Title text template |
+| `subtitleTemplate` | string | system, region, and optional years | Subtitle text template |
+| `footerText` | string | `Rail Fans Canada — 2026` | Footer text |
+| `showTitle` | boolean | `true` | `false` omits the title |
+| `showSubtitle` | boolean | `true` | `false` omits the subtitle |
+| `showFooter` | boolean | no effect | **Reserved:** accepted by the schema but the footer is always rendered |
+
+The title template supports `{name}` and `{years}`. The subtitle template supports `{system}`, `{region}`, and `{years}`; it does not currently replace `{name}`. Other tokens are left unchanged. `footerText` is literal text and does not expand template tokens. The SVG document title is separately set by the CLI to `<system> — <line_name>`.
+
+The title, subtitle, station labels, connection labels, and footer are converted to paths using the bundled Liberation Sans fonts. There is no live `<text>` element or external font dependency in generated SVGs.
+
+### Connections and icons
+
+| Field | Type | Default | Current behavior |
+|---|---|---:|---|
+| `showConnections` | boolean | `true` | `false` omits connection markers |
+| `connectionSize` | positive number | `18` | Circle diameter or pill height |
+| `showIcons` | boolean | `true` | `false` omits icon markers |
+| `iconSize` | positive number | `18` | Base square icon size before per-icon scale |
+
+Connections are stacked below the station marker. Icons follow the connection block. Icons are arranged row-major, with at most three per row by default, and each row is centered independently under the station. Per-icon scale is clamped to `0.5` through `3` during layout.
+
+The following layout constants are currently fixed in `src/layout/linear.ts`, not exposed in JSON:
+
+| Constant | Default |
+|---|---:|
+| Connection gap from station | `6` |
+| Connection vertical spacing | `3` |
+| Icon horizontal gap | `4` |
+| Icon gap after connections or station | `6` |
+| Icon row spacing | `4` |
+| Maximum icons per row | `3` |
+| Minimum and maximum icon scale | `0.5` and `3` |
+
+Accordingly, the JSON schema does not currently expose `maxIconsPerRow`, `iconXGap`, `iconYGap`, `iconYOffset`, `iconBaseScale`, `iconMinScale`, or `iconMaxScale`. The layout API has internal configuration for some of these values, but the CLI always uses the defaults.
+
+## Validation and renderer boundaries
+
+Validation covers JSON syntax, strict object shapes, required fields, identifier and colour formats, label consistency, duplicate route stations, missing station references, unknown connection references, duplicate line IDs, and registry/line metadata mismatches. It does not prove visual quality or detect every label collision.
+
+The checked-in dataset currently uses only `label` in station registries and `width`, `minHeight`, `baselineY`, and `paddingX` in presentations. It has no icons, connections, network entries, multi-row labels, label overrides, or `geometry.json` files. Feature fixtures in the test suite exercise those paths without changing production data.
+
+The dimensions in the checked-in presentations are calibration values derived from the immutable reference SVGs. They are data inputs, not a runtime dependency on Illustrator or on reading `rfc-maps/`.
