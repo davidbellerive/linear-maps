@@ -6,7 +6,7 @@ The active TypeScript renderer reads JSON only from `data/lines/`. It does not r
 
 The schema and the renderer are documented separately where they differ. In particular, a field can be accepted by Zod but still be reserved for a future renderer. The tables below identify those fields rather than implying that every accepted field currently changes the SVG.
 
-The active renderer supports one straight, horizontal route per line file. Branching, shared trunks, angled route geometry, lane offsets, and `geometry.json` processing are not implemented.
+The active renderer supports straight linear routes and optional geometry-driven branching with shared trunks, colored paths, angled splits, parallel lanes, and automatic artboard expansion.
 
 ## Directory layout and discovery
 
@@ -19,7 +19,7 @@ data/lines/
 
 - System folders are discovered in sorted order. Each folder must contain `stations.json`.
 - Every other `.json` file in a system folder is treated as a line file, except `geometry.json`.
-- `geometry.json` is currently ignored by the loader. It has no active schema and does not enable branching.
+- `geometry.json` is validated and loaded when it targets a line explicitly by `line` or unambiguously by its station set. Lines without geometry retain the linear renderer.
 - Line IDs must be unique across the loaded dataset.
 - A line must reference at least two station IDs, and a station ID cannot occur more than once in one line.
 - Station and network IDs use the identifier rules below.
@@ -106,7 +106,7 @@ For registry labels, each source string is split on `~`. The pieces are trimmed 
 
 This produces four rows: `Parliament`, `Parlement`, `Central`, and `Station`. Raw carriage returns and newlines in the effective registry label rows are rejected; use `~` or the `labels` array instead.
 
-There is no automatic word wrapping or automatic decision about how many rows a station should use. Editors choose the rows explicitly. A per-line override can replace the resolved rows with `presentation.labels.<station-id>.labels`; override arrays are already row arrays and do not undergo the registry's `~` splitting step.
+Editors choose rows explicitly with `~` or `labels`. Automatic balanced wrapping is opt-in with `presentation.autoWrap` and `presentation.maxLabelLines`; explicit rows and overrides are preserved. Per-line overrides can replace rows with `presentation.labels.<station-id>.labels`, and `~` breaks in overrides are also supported.
 
 #### Icon entries
 
@@ -120,18 +120,18 @@ An icon is either a non-empty string or a strict object:
 ]
 ```
 
-`scale` must be a positive finite number and defaults to `1`. The active JSON format does not parse the legacy pipe-delimited station syntax or inline `{key:scale}` station suffixes.
+`scale` must be a positive finite number and defaults to `1`. The active loader also accepts pipe-delimited station tokens with `~` label rows and `{key:scale,other}` icon suffixes.
 
 Icon files are read from `assets/icons/` with extensions `.svg`, `.png`, `.jpg`, and `.jpeg`. The filename without its extension is the asset key. Files are embedded as base64 data URLs, so generated SVGs do not need to fetch icon files at runtime.
 
-The loader currently rejects two different asset extensions with the same key instead of choosing one. It also fails generation when a referenced icon has no asset; it does not warn and skip missing icons. SVG-first fallback between multiple files with the same key is therefore not yet implemented.
+When multiple extensions share a key, SVG is selected before PNG and JPEG. Missing referenced assets produce a warning, are skipped during layout, and do not stop generation.
 
 ### Archived format boundary
 
 The files in `references/illustrator/` describe the inactive Illustrator/JSON implementation. They are reference material, not additional active input formats. In particular:
 
 - The active loader requires `stations.json` for every system folder; it does not implement the archived flat-folder or no-registry legacy mode.
-- Active line `stations` values are arrays of registry IDs, not pipe-delimited station tokens or plain display labels.
+- Active line `stations` values are arrays of registry IDs or pipe-delimited inline station tokens.
 - Active icon metadata uses the JSON string/object forms above, not the legacy `StationName{icon:scale}` syntax.
 - The archived template tokens `{id}` and `{years_paren}` are not implemented in the active title or subtitle templates. Use `{name}` and `{years}` as documented above.
 - The archived global configuration file and its CSV-based workflow are not read by the TypeScript renderer.
@@ -211,7 +211,7 @@ Station-specific overrides are stored at `presentation.labels.<station-id>`:
 | `rotation` | number | Overrides the line's label rotation |
 | `xOffset` | number | Adds a station-specific horizontal adjustment |
 | `yOffset` | number | Adds a station-specific vertical adjustment |
-| `position` | `above` or `below` | **Reserved:** accepted by the schema but not currently used; labels remain above the route |
+| `position` | `above` or `below` | Places the complete label block above or below the station |
 
 Labels are converted to outlines and rotated as a group. The layout calculates their bounds, but it does not perform automatic collision avoidance between labels, markers, or other stations.
 
@@ -224,7 +224,7 @@ Labels are converted to outlines and rotated as a group. The layout calculates t
 | `footerText` | string | `Rail Fans Canada — 2026` | Footer text |
 | `showTitle` | boolean | `true` | `false` omits the title |
 | `showSubtitle` | boolean | `true` | `false` omits the subtitle |
-| `showFooter` | boolean | no effect | **Reserved:** accepted by the schema but the footer is always rendered |
+| `showFooter` | boolean | `false` omits the footer |
 
 The title template supports `{name}` and `{years}`. The subtitle template supports `{system}`, `{region}`, and `{years}`; it does not currently replace `{name}`. Other tokens are left unchanged. `footerText` is literal text and does not expand template tokens. The SVG document title is separately set by the CLI to `<system> — <line_name>`.
 
@@ -241,7 +241,7 @@ The title, subtitle, station labels, connection labels, and footer are converted
 
 Connections are stacked below the station marker. Icons follow the connection block. Icons are arranged row-major, with at most three per row by default, and each row is centered independently under the station. Per-icon scale is clamped to `0.5` through `3` during layout.
 
-The following layout constants are currently fixed in `src/layout/linear.ts`, not exposed in JSON:
+Icon layout defaults are defined in `src/config/defaults.ts` and can be overridden in JSON:
 
 | Constant | Default |
 |---|---:|
@@ -253,7 +253,7 @@ The following layout constants are currently fixed in `src/layout/linear.ts`, no
 | Maximum icons per row | `3` |
 | Minimum and maximum icon scale | `0.5` and `3` |
 
-Accordingly, the JSON schema does not currently expose `maxIconsPerRow`, `iconXGap`, `iconYGap`, `iconYOffset`, `iconBaseScale`, `iconMinScale`, or `iconMaxScale`. The layout API has internal configuration for some of these values, but the CLI always uses the defaults.
+The JSON schema exposes `maxIconsPerRow`, `iconXGap`, `iconYGap`, `iconYOffset`, `iconBaseScale`, `iconMinScale`, `iconMaxScale`, and `iconSizeRatio`. Gap, offset, and size ratios are multiplied by the resolved base icon size.
 
 ## Validation and renderer boundaries
 

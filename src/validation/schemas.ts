@@ -45,6 +45,54 @@ export const labelOverrideSchema = z.object({
   yOffset: z.number().finite().optional(),
 }).strict();
 
+const angleSchema = z.number().finite().positive().max(179);
+export const geometryLayoutSchema = z.object({
+  baseAngle: angleSchema.optional(),
+  laneOffset: z.number().positive().finite().optional(),
+  laneXJoinLength: z.number().nonnegative().finite().optional(),
+  centerTrunk: z.boolean().optional(),
+  clearanceLabel: z.number().nonnegative().finite().optional(),
+  clearanceIcon: z.number().nonnegative().finite().optional(),
+  trunkStyle: z.enum(['neutral', 'stacked']).optional(),
+}).strict();
+export const geometrySplitSchema = z.object({
+  at: identifierSchema,
+  direction: z.enum(['up', 'down']).optional(),
+  angle: angleSchema.optional(),
+}).strict();
+export const geometryPathSchema = z.object({
+  id: identifierSchema,
+  color: colorSchema,
+  stations: z.array(identifierSchema).min(2),
+  splits: z.array(geometrySplitSchema).optional(),
+}).strict().superRefine((path, context) => {
+  const seen = new Set<string>();
+  for (const [index, id] of path.stations.entries()) {
+    if (seen.has(id)) context.addIssue({ code: 'custom', path: ['stations', index], message: `Duplicate station ID '${id}' in geometry path` });
+    seen.add(id);
+  }
+  const splitStations = new Set<string>();
+  for (const [index, split] of (path.splits ?? []).entries()) {
+    const stationIndex = path.stations.indexOf(split.at);
+    if (stationIndex < 0 || stationIndex === path.stations.length - 1) {
+      context.addIssue({ code: 'custom', path: ['splits', index, 'at'], message: `Split station '${split.at}' must occur before the final station` });
+    }
+    if (splitStations.has(split.at)) context.addIssue({ code: 'custom', path: ['splits', index, 'at'], message: `Duplicate split at station '${split.at}'` });
+    splitStations.add(split.at);
+  }
+});
+export const geometrySchema = z.object({
+  line: identifierSchema.optional(),
+  layout: geometryLayoutSchema.optional(),
+  paths: z.array(geometryPathSchema).min(2),
+}).strict().superRefine((geometry, context) => {
+  const ids = new Set<string>();
+  for (const [index, path] of geometry.paths.entries()) {
+    if (ids.has(path.id)) context.addIssue({ code: 'custom', path: ['paths', index, 'id'], message: `Duplicate geometry path ID '${path.id}'` });
+    ids.add(path.id);
+  }
+});
+
 export const linePresentationSchema = z.object({
   labels: z.record(identifierSchema, labelOverrideSchema).optional(),
   labelMode: z.enum(['angled', 'vertical', 'horizontal']).optional(),
@@ -55,6 +103,8 @@ export const linePresentationSchema = z.object({
   labelFontSize: z.number().positive().finite().optional(),
   labelLineHeight: z.number().positive().finite().optional(),
   labelRotation: z.number().finite().optional(),
+  autoWrap: z.boolean().optional(),
+  maxLabelLines: z.number().int().min(2).max(6).optional(),
   lineStroke: z.number().positive().finite().optional(),
   stationRadius: z.number().positive().finite().optional(),
   stationStroke: z.number().nonnegative().finite().optional(),
@@ -63,6 +113,14 @@ export const linePresentationSchema = z.object({
   width: z.number().positive().finite().optional(),
   minHeight: z.number().positive().finite().optional(),
   terminalPadding: z.number().nonnegative().finite().optional(),
+  iconBaseScale: z.number().positive().finite().optional(),
+  iconMinScale: z.number().positive().finite().optional(),
+  iconMaxScale: z.number().positive().finite().optional(),
+  maxIconsPerRow: z.number().int().positive().optional(),
+  iconXGap: z.number().nonnegative().finite().optional(),
+  iconYGap: z.number().nonnegative().finite().optional(),
+  iconYOffset: z.number().nonnegative().finite().optional(),
+  iconSizeRatio: z.number().positive().finite().optional(),
   titleTemplate: z.string().optional(),
   subtitleTemplate: z.string().optional(),
   footerText: z.string().optional(),
@@ -73,18 +131,23 @@ export const linePresentationSchema = z.object({
   showIcons: z.boolean().optional(),
   connectionSize: z.number().positive().finite().optional(),
   iconSize: z.number().positive().finite().optional(),
-}).strict();
+}).strict().superRefine((presentation, context) => {
+  const min = presentation.iconMinScale ?? 0.5;
+  const max = presentation.iconMaxScale ?? 3;
+  if (min > max) context.addIssue({ code: 'custom', path: ['iconMinScale'], message: 'iconMinScale cannot exceed iconMaxScale' });
+});
 
 export const lineSchema = z.object({
   id: identifierSchema,
   line_name: z.string().trim().min(1),
   years: z.string().trim().optional().default(''),
   color: colorSchema,
-  stations: z.array(identifierSchema).min(2),
+  stations: z.union([z.array(identifierSchema).min(2), z.string().trim().min(1)]),
   system: z.string().trim().min(1).optional(),
   region: z.string().trim().min(1).optional(),
   presentation: linePresentationSchema.optional(),
 }).strict().superRefine((line, context) => {
+  if (!Array.isArray(line.stations)) return;
   const seen = new Set<string>();
   for (const [index, id] of line.stations.entries()) {
     if (seen.has(id)) context.addIssue({ code: 'custom', path: ['stations', index], message: `Duplicate station ID '${id}' in a linear route` });
@@ -92,7 +155,7 @@ export const lineSchema = z.object({
   }
 });
 
-export const sourceSchemas = { stationRegistry: stationRegistrySchema, line: lineSchema } as const;
+export const sourceSchemas = { stationRegistry: stationRegistrySchema, line: lineSchema, geometry: geometrySchema } as const;
 
 export type StationDefinition = z.infer<typeof stationDefinitionSchema>;
 export type StationRegistry = z.infer<typeof stationRegistrySchema>;
@@ -100,3 +163,6 @@ export type Line = z.infer<typeof lineSchema>;
 export type LinePresentation = z.infer<typeof linePresentationSchema>;
 export type Icon = z.infer<typeof iconSchema>;
 export type LabelOverride = z.infer<typeof labelOverrideSchema>;
+export type Geometry = z.infer<typeof geometrySchema>;
+export type GeometryPathDefinition = z.infer<typeof geometryPathSchema>;
+export type GeometrySplit = z.infer<typeof geometrySplitSchema>;

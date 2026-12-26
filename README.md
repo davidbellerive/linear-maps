@@ -82,7 +82,7 @@ The active renderer supports:
 - Multiple icons below stations, wrapped into centered rows with per-icon scaling.
 - SVG, PNG, JPG, and JPEG icon files embedded into generated SVGs.
 
-Important limits are documented in `DATASPEC.md`. In particular, automatic text wrapping is not implemented, `position`, `terminalPadding`, and `showFooter` are accepted by the schema but are not currently honored, and some template tokens and marker configuration remain fixed. Missing icon assets cause generation to fail rather than being silently skipped. Branching geometry is not implemented.
+Important limits are documented in `DATASPEC.md`. In particular, automatic text wrapping is not implemented, `position`, `terminalPadding`, and `showFooter` are accepted by the schema but are not currently honored, and some template tokens and marker configuration remain fixed. Missing icon assets cause generation to fail rather than being silently skipped. Branching geometry is implemented through optional `geometry.json` files; absent geometry preserves linear rendering.
 
 ## Verification status
 

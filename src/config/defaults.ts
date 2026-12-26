@@ -1,2 +1,36 @@
-import { defaultLinearConfig } from '../layout/linear.js';
-export const defaultLayoutConfig = defaultLinearConfig;
+import type { LinearLayoutConfig } from '../layout/types.js';
+
+export const defaultLayoutConfig: LinearLayoutConfig = {
+  width: 1500,
+  minHeight: 263,
+  paddingX: 95,
+  baselineY: 228,
+  lineStroke: 8,
+  stationRadius: 10,
+  stationStroke: 3,
+  labelFontSize: 17,
+  labelLineHeight: 20,
+  labelClearance: 5,
+  labelRotation: -75,
+  labelXOffset: -9,
+  labelYOffset: 0,
+  connectionSize: 18,
+  connectionGap: 6,
+  connectionSpacing: 3,
+  iconSize: 18,
+  iconGapX: 4,
+  iconGapY: 6,
+  iconSpacing: 4,
+  iconMaxPerRow: 3,
+  iconBaseScale: 1,
+  iconMinScale: 0.5,
+  iconMaxScale: 3,
+  iconYOffset: 6,
+  titleFontSize: 44,
+  titleTop: 7,
+  subtitleFontSize: 18,
+  subtitleTop: 59,
+  footerFontSize: 14,
+  footerBottom: 3,
+  contentGap: 10,
+};

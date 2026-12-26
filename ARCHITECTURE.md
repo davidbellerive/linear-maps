@@ -107,3 +107,10 @@ CI runs type checking, tests, dataset validation, compilation, generation, brows
 The archived ExtendScript implementation, legacy dataspec, configuration, and tests are under `references/illustrator/`. They are not active dependencies and are excluded from TypeScript compilation and Vitest discovery.
 
 Original production SVGs remain in `rfc-maps/` as immutable regression references. Generated previews belong in `dist/` and must not be published over those references without explicit visual review and a separate publication decision.
+
+## Implemented feature modules
+
+- `src/layout/labels.ts` handles explicit multiline rows, opt-in balanced wrapping, label bounds, and deterministic collision adjustment.
+- `src/layout/markers.ts` handles connection stacks and configurable icon scaling and centered rows.
+- `src/geometry/branching.ts` builds shared trunks, lane assignments, angled split connectors, parallel continuations, and route bounds.
+- `src/layout/common.ts` finalizes content bounds, vertical translation, headers, footers, and artboard height.
