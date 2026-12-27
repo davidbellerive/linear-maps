@@ -1,0 +1,17 @@
+{
+  "id": "combined-line",
+  "line_name": "10 Combined Editorial Study",
+  "color": "#2563EB",
+  "stations": ["west", "parliament", "split", "central", "join", "east"],
+  "presentation": {
+    "width": 2000,
+    "minHeight": 800,
+    "baselineY": 400,
+    "paddingX": 120,
+    "labelMode": "horizontal",
+    "labelFontSize": 18,
+    "labelLineHeight": 22,
+    "showFooter": false,
+    "subtitleTemplate": "Dense labels, markers, shared track, branches, and non-uniform spacing"
+  }
+}

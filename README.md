@@ -285,6 +285,23 @@ Line presentation and station-specific label overrides take precedence over exte
 
 See `NETWORK.md` for the detailed extension contract.
 
+## Product and engineering guidance
+
+- [DESIGN.md](DESIGN.md) establishes the transit diagram and editorial design philosophy.
+- [ROADMAP.md](ROADMAP.md) organizes future work around product milestones.
+- [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md) compares documented configuration with actual renderer behavior.
+- [AGENTS.md](AGENTS.md) records durable engineering principles.
+- [samples/visual-review/README.md](samples/visual-review/README.md) documents ten representative visual scenarios and their review findings.
+
+Run the visual sample review with:
+
+```sh
+npx playwright install chromium
+npm run visual:samples
+```
+
+This generates SVGs, browser reports, and PNG previews without changing production data or `rfc-maps/`.
+
 ## Runnable examples
 
 The `samples/` directory contains complete project roots with their own data and font assets. They do not modify the production dataset.

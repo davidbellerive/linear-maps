@@ -1,0 +1,13 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 02",
+  "network": {},
+  "stations": {
+    "harbour": { "label": "Harbour" },
+    "central": { "label": "Central" },
+    "museum": { "label": "Museum" },
+    "park": { "label": "Park" },
+    "university": { "label": "University" },
+    "airport": { "label": "Airport" }
+  }
+}

@@ -168,13 +168,24 @@ function connectorPoints(start: Point, end: Point, angle: number, minJoin: numbe
   if (available <= 0) throw new Error('Advanced route stations must advance horizontally');
   const vertical = Math.abs(end.y - start.y);
   if (vertical < 0.001) return [start, end];
-  const lead = fromSplit ? Math.min(minJoin, available * 0.2) : 0;
   const tangent = Math.abs(Math.tan(angle * Math.PI / 180));
-  const run = Math.min(vertical / Math.max(tangent, 0.0001), Math.max(0, available - lead));
+  if (fromSplit) {
+    const lead = Math.min(minJoin, available * 0.2);
+    const run = Math.min(vertical / Math.max(tangent, 0.0001), Math.max(0, available - lead));
+    return [
+      start,
+      ...(lead > 0 ? [{ x: round(start.x + lead), y: start.y }] : []),
+      { x: round(start.x + lead + run), y: end.y },
+      end,
+    ];
+  }
+  // A merge must arrive at its station on the diagonal. Flattening at the
+  // start of the connector makes the junction appear to happen early.
+  const run = Math.min(vertical / Math.max(tangent, 0.0001), available);
+  const diagonalStartX = end.x - run;
   return [
     start,
-    ...(fromSplit && lead > 0 ? [{ x: round(start.x + lead), y: start.y }] : []),
-    { x: round(start.x + lead + run), y: end.y },
+    ...(diagonalStartX > start.x + 0.001 ? [{ x: round(diagonalStartX), y: start.y }] : []),
     end,
   ];
 }

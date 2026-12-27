@@ -1,0 +1,13 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 03",
+  "network": {},
+  "stations": {
+    "west": { "label": "West Endpoint" },
+    "parliament": { "label": "Parliament~Parlement" },
+    "central": { "label": "Central Station~Gare centrale" },
+    "museum": { "label": "Musée des beaux-arts~Museum of Fine Arts" },
+    "university": { "label": "Université de Montréal~University of Montreal" },
+    "east": { "label": "East Endpoint" }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "line": "red-line",
+  "layout": {
+    "baseAngle": 45,
+    "laneOffset": 2,
+    "trunkStyle": "stacked"
+  },
+  "paths": [
+    {
+      "id": "red-line",
+      "color": "#D30F1D",
+      "stations": ["west", "central", "east"],
+      "lanes": [0, 0, 0]
+    },
+    {
+      "id": "gold-line",
+      "color": "#8F7200",
+      "stations": ["west", "central", "east"],
+      "lanes": [0, 0, 0]
+    },
+    {
+      "id": "blue-branch",
+      "color": "#2563EB",
+      "stations": ["west", "central", "north"],
+      "lanes": [0, 0, -2],
+      "splits": [{ "at": "central", "lane": -2, "angle": 45 }]
+    }
+  ]
+}

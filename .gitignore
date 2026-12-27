@@ -10,3 +10,4 @@ test-results/
 dist/previews/
 dist/svg/
 dist/reports/
+samples/visual-review/generated/

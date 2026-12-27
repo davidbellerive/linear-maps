@@ -1,0 +1,16 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 08",
+  "network": {
+    "red-line": { "label": "Red Line", "short_label": "R", "color": "#D30F1D" },
+    "gold-line": { "label": "Gold Line", "short_label": "G", "color": "#8F7200" },
+    "blue-line": { "label": "Blue Line", "short_label": "B", "color": "#2563EB" }
+  },
+  "stations": {
+    "west": { "label": "West" },
+    "central": { "label": "Central", "connections": ["red-line", "gold-line", "blue-line"] },
+    "east": { "label": "East", "connections": ["red-line", "gold-line"] },
+    "north": { "label": "North" },
+    "south": { "label": "South" }
+  }
+}

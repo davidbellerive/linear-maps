@@ -1,0 +1,15 @@
+{
+  "id": "directions-line",
+  "line_name": "06 Opposing Branches",
+  "color": "#2563EB",
+  "stations": ["west", "split-a", "split-b", "north"],
+  "presentation": {
+    "width": 1800,
+    "minHeight": 760,
+    "baselineY": 380,
+    "paddingX": 120,
+    "labelMode": "horizontal",
+    "showFooter": false,
+    "subtitleTemplate": "Branches departing in opposing directions"
+  }
+}

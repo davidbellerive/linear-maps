@@ -1,0 +1,20 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 10",
+  "network": {
+    "blue-line": { "label": "Blue Line", "short_label": "B", "color": "#2563EB" },
+    "red-line": { "label": "Red Line", "short_label": "R", "color": "#D30F1D" },
+    "green-line": { "label": "Green Line", "short_label": "G", "color": "#059669" }
+  },
+  "stations": {
+    "west": { "label": "West" },
+    "parliament": { "label": "Parliament~Parlement" },
+    "split": { "label": "Split Junction", "connections": ["blue-line", "red-line", "green-line"], "icons": ["bus", "airport"] },
+    "central": { "label": "Central Station~Gare centrale", "connections": ["blue-line", "red-line"] },
+    "museum": { "label": "Musée des beaux-arts", "connections": ["green-line"], "icons": ["ferry"] },
+    "north": { "label": "North Terminal" },
+    "lower": { "label": "Lower Branch" },
+    "join": { "label": "Join", "connections": ["red-line", "green-line"] },
+    "east": { "label": "East Endpoint" }
+  }
+}

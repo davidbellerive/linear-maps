@@ -1,0 +1,15 @@
+{
+  "id": "red-line",
+  "line_name": "08 Shared Red Route",
+  "color": "#D30F1D",
+  "stations": ["west", "central", "east"],
+  "presentation": {
+    "width": 1600,
+    "minHeight": 650,
+    "baselineY": 325,
+    "paddingX": 120,
+    "labelMode": "horizontal",
+    "showFooter": false,
+    "subtitleTemplate": "One service within a shared-route geometry study"
+  }
+}

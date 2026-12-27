@@ -1,0 +1,13 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 06",
+  "network": {},
+  "stations": {
+    "west": { "label": "West" },
+    "split-a": { "label": "Split A" },
+    "split-b": { "label": "Split B" },
+    "north": { "label": "North" },
+    "south": { "label": "South" },
+    "east": { "label": "East" }
+  }
+}
