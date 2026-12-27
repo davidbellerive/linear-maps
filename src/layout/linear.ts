@@ -72,15 +72,18 @@ export function calculateLinearLayout(
     right: right + config.lineStroke / 2,
     bottom: config.baselineY + config.lineStroke / 2,
   };
-  return finalizeLayout(line, measure, config, {
-    stations: adjusted,
-    labels: finalLabels,
-    markers,
-    routeBounds,
-    trunkY: config.baselineY,
-    lineStart: { x: left, y: config.baselineY },
-    lineEnd: { x: right, y: config.baselineY },
-  });
+  return {
+    ...finalizeLayout(line, measure, config, {
+      stations: adjusted,
+      labels: finalLabels,
+      markers,
+      routeBounds,
+      trunkY: config.baselineY,
+      lineStart: { x: left, y: config.baselineY },
+      lineEnd: { x: right, y: config.baselineY },
+    }),
+    stationIds: line.stations.map((station) => station.id),
+  };
 }
 
 // Keep these exports available to existing consumers and regression tests.

@@ -86,8 +86,10 @@ export function wrapLabel(
     && rows.every((row) => measure.measure(row, config.labelFontSize).width * SCALE_X <= maxWidth));
   if (!measurable.length) return [text];
   measurable.sort((a, b) => {
-    const balance = Math.abs(a[0]!.length - a[1]!.length) - Math.abs(b[0]!.length - b[1]!.length);
-    return balance || b[0]!.length - a[0]!.length;
+    const rows = (candidate: string[]): number => candidate.length === 2
+      ? Math.abs(candidate[0]!.length - candidate[1]!.length)
+      : Number.POSITIVE_INFINITY;
+    return rows(a) - rows(b) || b[0]!.length - a[0]!.length;
   });
   return measurable[0]!;
 }
@@ -116,7 +118,9 @@ export function layoutStationLabel(
   const presentation = line.presentation;
   const explicit = station.overrides.labels;
   const source = explicit ?? station.labels;
-  const rows = !explicit && presentation.autoWrap
+  // The loader splits explicit ~ rows and labels arrays into separate rows.
+  // Automatic wrapping is only for a single unwrapped source label.
+  const rows = !explicit && presentation.autoWrap && source.length === 1
     ? source.flatMap((text) => wrapLabel(text, (options.spacing ?? 0) * 0.8, presentation.maxLabelLines ?? 2, measure, config))
     : source;
   if (!rows.length) throw new Error(`Station '${station.id}' has no labels`);

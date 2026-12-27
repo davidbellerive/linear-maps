@@ -14,7 +14,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "generate": "tsx src/cli/index.ts generate",
-    "preview": "tsx src/cli/index.ts generate",
+    "preview": "tsx src/cli/index.ts preview",
+    "init": "tsx src/cli/index.ts init",
+    "diagnose": "tsx src/cli/index.ts diagnose",
+    "cli": "tsx src/cli/index.ts",
     "visual": "node scripts/visual-check.mjs",
     "visual:samples": "node scripts/visual-samples.mjs"
   },
