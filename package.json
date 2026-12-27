@@ -3,12 +3,22 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "linear-maps": "dist/src/cli/index.js"
+  },
+  "files": [
+    "dist/src/",
+    "assets/fonts/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
   "description": "Deterministic, standalone transit diagram generation with TypeScript and SVG.",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate": "tsx src/cli/index.ts validate",
     "test": "vitest run",
@@ -19,7 +29,8 @@
     "diagnose": "tsx src/cli/index.ts diagnose",
     "cli": "tsx src/cli/index.ts",
     "visual": "node scripts/visual-check.mjs",
-    "visual:samples": "node scripts/visual-samples.mjs"
+    "visual:samples": "node scripts/visual-samples.mjs",
+    "package:smoke": "node scripts/package-smoke.mjs"
   },
   "dependencies": {
     "opentype.js": "^1.3.4",
