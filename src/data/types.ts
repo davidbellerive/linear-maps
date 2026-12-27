@@ -20,6 +20,7 @@ export interface ResolvedLine {
   readonly network: StationRegistry['network'];
   readonly sourceFile: string;
   readonly registryFile: string;
+  readonly networkExtension?: string;
   readonly geometry?: Geometry;
   readonly registryStations?: readonly ResolvedStation[];
 }

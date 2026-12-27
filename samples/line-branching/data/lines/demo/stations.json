@@ -1,0 +1,12 @@
+{
+  "system": "Demo Transit",
+  "region": "Example City",
+  "network": {},
+  "stations": {
+    "west": { "label": "West" },
+    "junction": { "label": "Junction" },
+    "north": { "label": "North" },
+    "south": { "label": "South" },
+    "east": { "label": "East" }
+  }
+}

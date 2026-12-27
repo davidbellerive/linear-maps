@@ -1,0 +1,23 @@
+{
+  "id": "gold-line",
+  "line_name": "Gold Line",
+  "years": "Example",
+  "color": "#8F7200",
+  "stations": ["south", "central", "east"],
+  "networkExtension": "shared-services",
+  "presentation": {
+    "width": 1600,
+    "minHeight": 650,
+    "baselineY": 325,
+    "paddingX": 100,
+    "labelMode": "horizontal",
+    "labelRotation": 0,
+    "labelFontSize": 20,
+    "lineStroke": 10,
+    "stationRadius": 9,
+    "stationStroke": 3,
+    "titleTemplate": "{name}",
+    "subtitleTemplate": "Explicit network extension reference",
+    "showFooter": false
+  }
+}

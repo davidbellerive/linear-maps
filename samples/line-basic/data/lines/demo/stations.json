@@ -1,0 +1,11 @@
+{
+  "system": "Demo Transit",
+  "region": "Example City",
+  "network": {},
+  "stations": {
+    "central": { "label": "Central" },
+    "museum": { "label": "Museum" },
+    "park": { "label": "Park" },
+    "university": { "label": "University" }
+  }
+}

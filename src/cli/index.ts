@@ -8,6 +8,7 @@ import { FontLibrary } from '../renderers/svg/fonts.js';
 import { renderSvg } from '../renderers/svg/svg.js';
 import { loadIconAssets, missingIconKeys } from '../assets/icons.js';
 import { safeFileName } from '../core/svg.js';
+import { applyNetworkExtension, loadNetworkExtensions } from '../network/extensions.js';
 
 interface CliOptions {
   command: 'validate' | 'generate' | 'preview' | 'visual';
@@ -16,16 +17,21 @@ interface CliOptions {
   system?: string;
   line?: string;
   outDir?: string;
+  networkExtensions?: boolean;
 }
 
 function parseArgs(argv: string[]): CliOptions {
   const [command, ...rest] = argv;
   if (!command || !['validate', 'generate', 'preview', 'visual'].includes(command)) {
-    throw new Error('Usage: linear-maps <validate|generate|preview|visual> [--region NAME] [--system NAME] [--line ID] [--out DIR]');
+    throw new Error('Usage: linear-maps <validate|generate|preview|visual> [--region NAME] [--system NAME] [--line ID] [--out DIR] [--network-extensions]');
   }
   const options: CliOptions = { command: command as CliOptions['command'], rootDir: process.cwd() };
-  for (let index = 0; index < rest.length; index += 2) {
+  for (let index = 0; index < rest.length; index += 1) {
     const key = rest[index];
+    if (key === '--network-extensions') {
+      options.networkExtensions = true;
+      continue;
+    }
     const value = rest[index + 1];
     if (!value || !['--region', '--system', '--line', '--out', '--root'].includes(key ?? '')) {
       throw new Error(`Invalid argument: ${key ?? ''} ${value ?? ''}`);
@@ -35,6 +41,7 @@ function parseArgs(argv: string[]): CliOptions {
     else if (key === '--line') options.line = value;
     else if (key === '--out') options.outDir = value;
     else if (key === '--root') options.rootDir = path.resolve(value);
+    index += 1;
   }
   return options;
 }
@@ -42,6 +49,16 @@ function parseArgs(argv: string[]): CliOptions {
 export async function main(argv = process.argv.slice(2)): Promise<void> {
   const options = parseArgs(argv);
   const network = await loadNetwork(options);
+  const extensionFile = options.networkExtensions ? await loadNetworkExtensions(options.rootDir) : undefined;
+  const lines = options.networkExtensions
+    ? network.lines.map((line) => {
+        const registry = network.registries.get(path.basename(path.dirname(line.sourceFile)));
+        if (!registry) throw new Error(`Missing registry for line '${line.id}'`);
+        const extension = line.networkExtension ? extensionFile?.extensions[line.networkExtension] : undefined;
+        if (line.networkExtension && !extension) throw new Error(`Network extension '${line.networkExtension}' not found for line '${line.id}'`);
+        return applyNetworkExtension(line, registry, extension);
+      })
+    : network.lines;
   if (options.command === 'validate') {
     console.log(`Validated ${network.lines.length} line(s) across ${network.registries.size} system(s).`);
     return;
@@ -49,7 +66,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const fonts = new FontLibrary(path.join(options.rootDir, 'assets', 'fonts'));
   const icons = await loadIconAssets(options.rootDir);
   const availableIcons = new Set(icons.keys());
-  for (const line of network.lines) {
+  for (const line of lines) {
     for (const station of line.registryStations ?? line.stations) {
       for (const key of missingIconKeys(station.icons, icons)) {
         console.warn(`Warning: missing icon asset '${key}' for station '${station.id}'; skipping`);
@@ -64,7 +81,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
   const outputFiles: string[] = [];
-  for (const line of network.lines) {
+  for (const line of lines) {
     const layout = calculateLinearLayout(
       line,
       fonts,

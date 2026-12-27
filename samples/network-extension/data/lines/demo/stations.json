@@ -1,0 +1,15 @@
+{
+  "system": "Demo Transit",
+  "region": "Example City",
+  "network": {
+    "red-line": { "label": "Red Line", "short_label": "R", "color": "#D30F1D" },
+    "gold-line": { "label": "Gold Line", "short_label": "G", "color": "#8F7200" }
+  },
+  "stations": {
+    "west": { "label": "West" },
+    "central": { "label": "Central" },
+    "east": { "label": "East" },
+    "north": { "label": "North" },
+    "south": { "label": "South" }
+  }
+}
