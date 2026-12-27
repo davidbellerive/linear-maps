@@ -247,6 +247,7 @@ export async function loadNetwork(options: LoadOptions = {}): Promise<Network> {
         network: registry.network,
         sourceFile: filePath,
         registryFile: registryPath,
+        ...(raw.networkExtension ? { networkExtension: raw.networkExtension } : {}),
         ...(lineGeometry ? { geometry: lineGeometry } : {}),
         ...(lineGeometry ? { registryStations: [...stationMap.values()] } : {}),
       });

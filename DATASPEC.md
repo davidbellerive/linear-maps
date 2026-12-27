@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-The active TypeScript renderer reads JSON only from `data/lines/`. It does not read CSV, the archived Illustrator configuration, or production SVGs while generating a map.
+The active TypeScript renderer reads line JSON from `data/lines/`. With the explicit `--network-extensions` flag, it also reads the project-level `network/extensions.json` file. It does not read CSV, the archived Illustrator configuration, or production SVGs while generating a map.
 
 The schema and the renderer are documented separately where they differ. In particular, a field can be accepted by Zod but still be reserved for a future renderer. The tables below identify those fields rather than implying that every accepted field currently changes the SVG.
 
@@ -20,6 +20,8 @@ data/lines/
 - System folders are discovered in sorted order. Each folder must contain `stations.json`.
 - Every other `.json` file in a system folder is treated as a line file, except `geometry.json`.
 - `geometry.json` is validated and loaded when it targets a line explicitly by `line` or unambiguously by its station set. Lines without geometry retain the linear renderer.
+- A line may include an optional `networkExtension` string. This is only a reference; network files are not implicitly loaded or merged.
+- Network extension configuration belongs in a separate project-level `network/extensions.json` file. It is loaded only when the CLI is invoked with `--network-extensions`.
 - Line IDs must be unique across the loaded dataset.
 - A line must reference at least two station IDs, and a station ID cannot occur more than once in one line.
 - Station and network IDs use the identifier rules below.
@@ -31,6 +33,41 @@ Identifiers are trimmed strings of 1 to 160 characters. They must start with an 
 Colours must match `#RRGGBB`, with six hexadecimal digits. The loader normalizes line colours to uppercase for rendering.
 
 Unknown fields are rejected by the strict Zod schemas. JSON parse errors and schema errors include the source filename and field path.
+
+## Optional network extension reference
+
+Line JSON remains the primary definition of station order, topology, geometry, presentation, and labels. The optional top-level `networkExtension` field names an extension in the separate network file:
+
+```json
+{
+  "id": "combined-line",
+  "line_name": "Combined Line",
+  "color": "#2563EB",
+  "stations": ["west", "central", "east"],
+  "networkExtension": "shared-services"
+}
+```
+
+The separate file has this shape:
+
+```json
+{
+  "version": 1,
+  "extensions": {
+    "shared-services": {
+      "id": "shared-services",
+      "interchanges": { "central": ["line-1", "line-3"] },
+      "sharedTrack": {
+        "mode": "badges",
+        "services": ["line-1", "line-3"],
+        "badgeStations": ["central"]
+      }
+    }
+  }
+}
+```
+
+Network extensions can add service and interchange context. They do not replace line topology or geometry. Line presentation and station overrides take precedence over extension defaults. In `badges` mode, `services` and `badgeStations` are required. The `neutral` and `stacked` modes are accepted but do not change rendering yet. See [NETWORK.md](NETWORK.md) and [samples/README.md](samples/README.md) for runnable examples.
 
 ## `stations.json`
 
@@ -213,7 +250,7 @@ Station-specific overrides are stored at `presentation.labels.<station-id>`:
 | `yOffset` | number | Adds a station-specific vertical adjustment |
 | `position` | `above` or `below` | Places the complete label block above or below the station |
 
-Labels are converted to outlines and rotated as a group. The layout calculates their bounds, but it does not perform automatic collision avoidance between labels, markers, or other stations.
+Labels are converted to outlines and rotated as a group. The layout calculates their bounds. Linear layout applies a deterministic adjustment when multiline or below-station label bounds intersect; this is not a general editorial collision-avoidance system for every label, marker, or station combination.
 
 ### Title, subtitle, and footer
 
@@ -224,7 +261,7 @@ Labels are converted to outlines and rotated as a group. The layout calculates t
 | `footerText` | string | `Rail Fans Canada — 2026` | Footer text |
 | `showTitle` | boolean | `true` | `false` omits the title |
 | `showSubtitle` | boolean | `true` | `false` omits the subtitle |
-| `showFooter` | boolean | `false` omits the footer |
+| `showFooter` | boolean | `true` | `false` omits the footer |
 
 The title template supports `{name}` and `{years}`. The subtitle template supports `{system}`, `{region}`, and `{years}`; it does not currently replace `{name}`. Other tokens are left unchanged. `footerText` is literal text and does not expand template tokens. The SVG document title is separately set by the CLI to `<system> — <line_name>`.
 

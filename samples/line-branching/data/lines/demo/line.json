@@ -1,0 +1,21 @@
+{
+  "id": "branch-line",
+  "line_name": "Branch Line",
+  "years": "Example",
+  "color": "#2563EB",
+  "stations": ["west", "junction", "north", "east"],
+  "presentation": {
+    "width": 1600,
+    "minHeight": 800,
+    "baselineY": 400,
+    "paddingX": 100,
+    "labelMode": "horizontal",
+    "labelFontSize": 20,
+    "lineStroke": 10,
+    "stationRadius": 9,
+    "stationStroke": 3,
+    "titleTemplate": "{name}",
+    "subtitleTemplate": "Line-owned advanced branching geometry",
+    "showFooter": false
+  }
+}

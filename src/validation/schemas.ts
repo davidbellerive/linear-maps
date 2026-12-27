@@ -191,6 +191,8 @@ export const lineSchema = z.object({
   stations: z.union([z.array(identifierSchema).min(2), z.string().trim().min(1)]),
   system: z.string().trim().min(1).optional(),
   region: z.string().trim().min(1).optional(),
+  /** Optional reference to a network-level extension. Line configuration remains primary. */
+  networkExtension: identifierSchema.optional(),
   presentation: linePresentationSchema.optional(),
 }).strict().superRefine((line, context) => {
   if (!Array.isArray(line.stations)) return;
@@ -201,7 +203,43 @@ export const lineSchema = z.object({
   }
 });
 
-export const sourceSchemas = { stationRegistry: stationRegistrySchema, line: lineSchema, geometry: geometrySchema } as const;
+export const networkExtensionDefinitionSchema = z.object({
+  id: identifierSchema,
+  services: z.record(identifierSchema, z.object({
+    label: z.string().trim().min(1),
+    short_label: z.string().trim().max(2).optional(),
+    color: colorSchema,
+  }).strict()).optional(),
+  interchanges: z.record(identifierSchema, z.array(identifierSchema)).optional(),
+  sharedTrack: z.object({
+    mode: z.enum(['neutral', 'stacked', 'badges']),
+    services: z.array(identifierSchema).min(2).optional(),
+    badgeStations: z.array(identifierSchema).min(1).optional(),
+  }).strict().superRefine((shared, context) => {
+    if (shared.mode === 'badges') {
+      if (!shared.services?.length) context.addIssue({ code: 'custom', path: ['services'], message: 'Badge mode requires at least two services' });
+      if (!shared.badgeStations?.length) context.addIssue({ code: 'custom', path: ['badgeStations'], message: 'Badge mode requires at least one badge station' });
+    }
+  }).optional(),
+  presentation: linePresentationSchema.optional(),
+}).strict();
+
+export const networkExtensionFileSchema = z.object({
+  version: z.literal(1),
+  extensions: z.record(identifierSchema, networkExtensionDefinitionSchema),
+}).strict().superRefine((file, context) => {
+  const entries = Object.entries(file.extensions);
+  if (entries.length === 0) {
+    context.addIssue({ code: 'custom', path: ['extensions'], message: 'At least one network extension is required' });
+  }
+  for (const [key, extension] of entries) {
+    if (key !== extension.id) {
+      context.addIssue({ code: 'custom', path: ['extensions', key, 'id'], message: `Extension ID '${extension.id}' must match its key '${key}'` });
+    }
+  }
+});
+
+export const sourceSchemas = { stationRegistry: stationRegistrySchema, line: lineSchema, geometry: geometrySchema, networkExtensionFile: networkExtensionFileSchema } as const;
 
 export type StationDefinition = z.infer<typeof stationDefinitionSchema>;
 export type StationRegistry = z.infer<typeof stationRegistrySchema>;
@@ -214,3 +252,5 @@ export type GeometryPathDefinition = z.infer<typeof geometryPathSchema>;
 export type GeometrySplit = z.infer<typeof geometrySplitSchema>;
 export type GeometryMerge = z.infer<typeof geometryMergeSchema>;
 export type GeometryStationPosition = z.infer<typeof geometryStationPositionSchema>;
+export type NetworkExtensionFile = z.infer<typeof networkExtensionFileSchema>;
+export type NetworkExtensionDefinition = z.infer<typeof networkExtensionDefinitionSchema>;

@@ -1,0 +1,23 @@
+{
+  "id": "red-line",
+  "line_name": "Red Line",
+  "years": "Example",
+  "color": "#D30F1D",
+  "stations": ["west", "central", "east"],
+  "networkExtension": "shared-services",
+  "presentation": {
+    "width": 1600,
+    "minHeight": 650,
+    "baselineY": 325,
+    "paddingX": 100,
+    "labelMode": "horizontal",
+    "labelRotation": 0,
+    "labelFontSize": 20,
+    "lineStroke": 10,
+    "stationRadius": 9,
+    "stationStroke": 3,
+    "titleTemplate": "{name}",
+    "subtitleTemplate": "Line presentation wins over extension defaults",
+    "showFooter": false
+  }
+}

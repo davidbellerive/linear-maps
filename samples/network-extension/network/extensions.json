@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "extensions": {
+    "shared-services": {
+      "id": "shared-services",
+      "presentation": {
+        "width": 1200,
+        "labelRotation": -45,
+        "showConnections": true
+      },
+      "interchanges": {
+        "central": ["red-line", "gold-line"],
+        "east": ["red-line", "gold-line"]
+      },
+      "sharedTrack": {
+        "mode": "badges",
+        "services": ["red-line", "gold-line"],
+        "badgeStations": ["central", "east"]
+      }
+    }
+  }
+}

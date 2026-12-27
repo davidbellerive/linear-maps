@@ -1,0 +1,21 @@
+{
+  "id": "demo-line",
+  "line_name": "Demo Line",
+  "years": "Example",
+  "color": "#2563EB",
+  "stations": ["central", "museum", "park", "university"],
+  "presentation": {
+    "width": 1400,
+    "minHeight": 360,
+    "baselineY": 180,
+    "paddingX": 100,
+    "labelMode": "horizontal",
+    "labelFontSize": 20,
+    "lineStroke": 10,
+    "stationRadius": 9,
+    "stationStroke": 3,
+    "titleTemplate": "{name}",
+    "subtitleTemplate": "Line map only - no network extension",
+    "showFooter": false
+  }
+}
