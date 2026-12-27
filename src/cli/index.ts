@@ -10,6 +10,7 @@ import { loadIconAssets, missingIconKeys } from '../assets/icons.js';
 import { safeFileName } from '../core/svg.js';
 import { applyNetworkExtension, loadNetworkExtensions } from '../network/extensions.js';
 import { resolveOutputDirectory, writeGeneratedOutput, type GeneratedFile } from './output.js';
+import { inspectProject, formatInspection } from '../validation/inspect.js';
 
 interface CliOptions {
   command: 'validate' | 'generate' | 'preview' | 'diagnose';
@@ -292,6 +293,10 @@ async function diagnose(options: CliOptions): Promise<void> {
     }
   }
   console.log(`Icons: ${missing ? `${missing} missing reference(s); generation skips them` : 'all referenced icons available'}.`);
+  const visualResults = await inspectProject(options.rootDir);
+  const visualIssues = visualResults.reduce((count, result) => count + result.issues.length, 0);
+  console.log(`Geometry inspection: ${visualIssues} potential visual collision(s).`);
+  if (visualIssues) console.error(formatInspection(visualResults));
 }
 
 export async function main(argv = process.argv.slice(2)): Promise<void> {

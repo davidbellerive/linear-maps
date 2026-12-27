@@ -2,7 +2,14 @@
   "id": "editorial-line",
   "line_name": "09 Editorial Geometry",
   "color": "#2563EB",
-  "stations": ["west", "a", "b", "c", "join", "east"],
+  "stations": [
+    "west",
+    "a",
+    "b",
+    "c",
+    "join",
+    "east"
+  ],
   "presentation": {
     "width": 1800,
     "minHeight": 720,
@@ -10,6 +17,11 @@
     "paddingX": 120,
     "labelMode": "horizontal",
     "showFooter": false,
-    "subtitleTemplate": "Explicit global columns and lanes for non-uniform rhythm"
+    "subtitleTemplate": "Explicit global columns and lanes for non-uniform rhythm",
+    "labels": {
+      "join": {
+        "yOffset": -20
+      }
+    }
   }
 }

@@ -64,6 +64,8 @@ export interface LabelLayout {
   readonly scaleX: number;
   readonly scaleY: number;
   readonly bounds: Bounds;
+  /** Scaled, unrotated text rectangle in label-local SVG coordinates. */
+  readonly localBounds?: Bounds;
   readonly rowOffsetY?: readonly number[];
   readonly side?: 'above' | 'below';
 }
