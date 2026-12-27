@@ -255,6 +255,41 @@ Icon layout defaults are defined in `src/config/defaults.ts` and can be overridd
 
 The JSON schema exposes `maxIconsPerRow`, `iconXGap`, `iconYGap`, `iconYOffset`, `iconBaseScale`, `iconMinScale`, `iconMaxScale`, and `iconSizeRatio`. Gap, offset, and size ratios are multiplied by the resolved base icon size.
 
+## Advanced branching geometry
+
+Optional `geometry.json` files support multiple splits, explicit lane changes, branch merges, and shared station placement. Existing geometry files without the advanced fields continue through the original branching renderer unchanged.
+
+Each path may define `lanes`, an integer signed lane for every station. Lane `0` is the trunk; negative values move above it and positive values move below it. `splits[]` accepts an optional `lane` for the station immediately after the split and an optional `angle`. `merges[]` accepts `at`, optional `angle`, and optional `lane` for the shared merge station. A station cannot be both a split and a merge on the same path.
+
+`stationPositions[]` optionally sets a shared station's zero-based global `column` and common `lane`. Every route through a shared station must resolve to the same coordinates. Routes may contain different numbers of stations; set columns on their intermediate and terminal stations when they rejoin at different path-local indices. Distinct stations may not overlap.
+
+```json
+{
+  "line": "advanced",
+  "stationPositions": [
+    { "station": "join", "column": 4, "lane": 0 }
+  ],
+  "paths": [
+    {
+      "id": "trunk",
+      "color": "#2563EB",
+      "stations": ["a", "b", "c", "join", "f"],
+      "lanes": [0, 0, 0, 0, 0]
+    },
+    {
+      "id": "branch",
+      "color": "#DC2626",
+      "stations": ["a", "b", "upper", "join", "g"],
+      "lanes": [0, 0, -2, 0, 2],
+      "splits": [{ "at": "b", "lane": -2, "angle": 45 }],
+      "merges": [{ "at": "join", "lane": 0, "angle": 45 }]
+    }
+  ]
+}
+```
+
+Shared identical segments render once as a neutral trunk. `layout.trunkStyle` may be `neutral` or `stacked`; stacked shared segments retain their individual path colours with a small offset.
+
 ## Validation and renderer boundaries
 
 Validation covers JSON syntax, strict object shapes, required fields, identifier and colour formats, label consistency, duplicate route stations, missing station references, unknown connection references, duplicate line IDs, and registry/line metadata mismatches. It does not prove visual quality or detect every label collision.

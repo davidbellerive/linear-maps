@@ -1,6 +1,7 @@
 import type { ResolvedLine } from '../data/types.js';
 import type { Bounds, Point } from '../geometry/types.js';
 import { calculateBranchingLayout } from '../geometry/branching.js';
+import { hasAdvancedGeometry, calculateAdvancedLayout } from '../geometry/advanced.js';
 import { avoidLabelCollisions, labelBounds, layoutStationLabel, moveLabel } from './labels.js';
 import { layoutStationMarkers } from './markers.js';
 import { finalizeLayout, makeFooter, makeHeader, markerBounds, shifted, stationBounds } from './common.js';
@@ -27,6 +28,7 @@ export function calculateLinearLayout(
   config: LinearLayoutConfig = defaultLayoutConfig,
   options: LayoutOptions = {},
 ): LinearLayout {
+  if (line.geometry && hasAdvancedGeometry(line.geometry)) return calculateAdvancedLayout(line, measure, config, options);
   if (line.geometry) return calculateBranchingLayout(line, measure, config, options);
   if (line.stations.length < 2) throw new Error(`Line '${line.id}' requires at least two stations`);
   const presentation = line.presentation;

@@ -112,5 +112,6 @@ Original production SVGs remain in `rfc-maps/` as immutable regression reference
 
 - `src/layout/labels.ts` handles explicit multiline rows, opt-in balanced wrapping, label bounds, and deterministic collision adjustment.
 - `src/layout/markers.ts` handles connection stacks and configurable icon scaling and centered rows.
-- `src/geometry/branching.ts` builds shared trunks, lane assignments, angled split connectors, parallel continuations, and route bounds.
+- `src/geometry/branching.ts` preserves the original shared-trunk, automatic-lane, angled-split, and route-bounds behavior for legacy geometry files.
+- `src/geometry/advanced.ts` handles opt-in advanced geometry with explicit per-path lanes, multiple splits, merges, global station columns, shared station lanes, and directed route segments. `src/layout/linear.ts` selects it only when an advanced field is present.
 - `src/layout/common.ts` finalizes content bounds, vertical translation, headers, footers, and artboard height.
