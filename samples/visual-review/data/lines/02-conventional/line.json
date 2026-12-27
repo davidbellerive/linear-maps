@@ -1,0 +1,15 @@
+{
+  "id": "conventional-line",
+  "line_name": "02 Conventional Line",
+  "color": "#2563EB",
+  "stations": ["harbour", "central", "museum", "park", "university", "airport"],
+  "presentation": {
+    "width": 1600,
+    "minHeight": 420,
+    "baselineY": 210,
+    "paddingX": 100,
+    "labelMode": "horizontal",
+    "showFooter": false,
+    "subtitleTemplate": "Even spacing and a consistent horizontal rhythm"
+  }
+}

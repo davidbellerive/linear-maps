@@ -263,7 +263,7 @@ Labels are converted to outlines and rotated as a group. The layout calculates t
 | `showSubtitle` | boolean | `true` | `false` omits the subtitle |
 | `showFooter` | boolean | `true` | `false` omits the footer |
 
-The title template supports `{name}` and `{years}`. The subtitle template supports `{system}`, `{region}`, and `{years}`; it does not currently replace `{name}`. Other tokens are left unchanged. `footerText` is literal text and does not expand template tokens. The SVG document title is separately set by the CLI to `<system> — <line_name>`.
+Both title and subtitle templates support `{name}`, `{id}`, `{system}`, `{region}`, `{years}`, and `{years_paren}`. `{years_paren}` expands to the years in parentheses when years are non-empty. Other tokens are left unchanged. `footerText` is literal text and does not expand template tokens. The SVG document title is separately set by the CLI to `<system> — <line_name>`.
 
 The title, subtitle, station labels, connection labels, and footer are converted to paths using the bundled Liberation Sans fonts. There is no live `<text>` element or external font dependency in generated SVGs.
 

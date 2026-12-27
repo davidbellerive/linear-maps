@@ -1,0 +1,9 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 01",
+  "network": {},
+  "stations": {
+    "origin": { "label": "Origin" },
+    "destination": { "label": "Destination" }
+  }
+}

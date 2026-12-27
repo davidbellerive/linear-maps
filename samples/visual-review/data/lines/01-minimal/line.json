@@ -1,0 +1,15 @@
+{
+  "id": "minimal-line",
+  "line_name": "01 Minimal Line",
+  "color": "#2563EB",
+  "stations": ["origin", "destination"],
+  "presentation": {
+    "width": 1200,
+    "minHeight": 300,
+    "baselineY": 150,
+    "paddingX": 140,
+    "labelMode": "horizontal",
+    "showFooter": false,
+    "subtitleTemplate": "Two stations - simplest supported configuration"
+  }
+}

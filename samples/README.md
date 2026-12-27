@@ -79,4 +79,6 @@ Run the sample regression test with:
 npx vitest run tests/integration/samples.test.ts
 ```
 
+For the progressively harder editorial acceptance collection, see [visual-review/README.md](visual-review/README.md). It includes ten scenarios, actual PNG previews, and a reproducible `npm run visual:samples` command.
+
 Generated SVGs are previews and still require visual review before publication.

@@ -101,6 +101,25 @@ describe('advanced branching geometry', () => {
     expect(branch!.points.at(-1)!.y).toBeCloseTo(result.baseline.y, 2);
   });
 
+  it('arrives at a merge station diagonally instead of flattening before the junction', () => {
+    const result = layout({
+      paths: [
+        { id: 'trunk', color: '#2563EB', stations: ['upper-start', 'join', 'east'], lanes: [-2, 0, 0], merges: [{ at: 'join', lane: 0, angle: 45 }] },
+        { id: 'branch', color: '#DC2626', stations: ['lower-start', 'join', 'east'], lanes: [2, 0, 0], merges: [{ at: 'join', lane: 0, angle: 45 }] },
+      ],
+    });
+    const joinIndex = result.stationIds!.indexOf('join');
+    const join = result.stations[joinIndex]!;
+    const branch = result.routePaths?.find((route) => route.id === 'branch')!;
+    const joinPointIndex = branch.points.findIndex((point) => point.x === join.x && point.y === join.y);
+    expect(joinPointIndex).toBeGreaterThan(0);
+    const previous = branch.points[joinPointIndex - 1]!;
+    expect(previous.x).toBeLessThan(join.x);
+    const lowerStart = result.stations[result.stationIds!.indexOf('lower-start')]!;
+    expect(previous.y).toBe(lowerStart.y);
+    expect(Math.abs(join.x - previous.x)).toBeCloseTo(Math.abs(join.y - previous.y), 2);
+  });
+
   it('retains automatic split lanes when another path uses explicit lanes', () => {
     const result = layout({
       paths: [

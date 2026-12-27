@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "generate": "tsx src/cli/index.ts generate",
     "preview": "tsx src/cli/index.ts generate",
-    "visual": "node scripts/visual-check.mjs"
+    "visual": "node scripts/visual-check.mjs",
+    "visual:samples": "node scripts/visual-samples.mjs"
   },
   "dependencies": {
     "opentype.js": "^1.3.4",

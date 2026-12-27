@@ -1,0 +1,11 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 07",
+  "network": {},
+  "stations": {
+    "north": { "label": "North" },
+    "south": { "label": "South" },
+    "junction": { "label": "Junction" },
+    "east": { "label": "East" }
+  }
+}

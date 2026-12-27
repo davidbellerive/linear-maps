@@ -1,0 +1,15 @@
+{
+  "id": "markers-line",
+  "line_name": "04 Interchanges and Icons",
+  "color": "#0F766E",
+  "stations": ["west", "central", "east"],
+  "presentation": {
+    "width": 1400,
+    "minHeight": 480,
+    "baselineY": 180,
+    "paddingX": 140,
+    "labelMode": "horizontal",
+    "showFooter": false,
+    "subtitleTemplate": "Stacked service badges and centered icon rows"
+  }
+}

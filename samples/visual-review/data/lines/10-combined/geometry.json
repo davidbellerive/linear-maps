@@ -1,0 +1,57 @@
+{
+  "line": "combined-line",
+  "layout": {
+    "baseAngle": 45,
+    "laneOffset": 2,
+    "trunkStyle": "neutral"
+  },
+  "stationPositions": [
+    { "station": "west", "column": 0, "lane": 0 },
+    { "station": "parliament", "column": 2, "lane": 0 },
+    { "station": "split", "column": 3, "lane": 0 },
+    { "station": "central", "column": 5, "lane": 0 },
+    { "station": "join", "column": 8, "lane": 0 },
+    { "station": "east", "column": 11, "lane": 0 },
+    { "station": "north", "column": 6, "lane": -2 },
+    { "station": "lower", "column": 6, "lane": 2 },
+    { "station": "museum", "column": 7, "lane": -2 }
+  ],
+  "paths": [
+    {
+      "id": "blue-line",
+      "color": "#2563EB",
+      "stations": ["west", "parliament", "split", "central", "join", "east"],
+      "lanes": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "red-line",
+      "color": "#D30F1D",
+      "stations": ["west", "parliament", "split", "central", "join", "east"],
+      "lanes": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "north-branch",
+      "color": "#059669",
+      "stations": ["west", "parliament", "split", "north", "join", "east"],
+      "lanes": [0, 0, 0, -2, 0, 0],
+      "splits": [{ "at": "split", "lane": -2, "angle": 45 }],
+      "merges": [{ "at": "join", "lane": 0, "angle": 45 }]
+    },
+    {
+      "id": "lower-branch",
+      "color": "#7C3AED",
+      "stations": ["west", "parliament", "split", "lower", "join", "east"],
+      "lanes": [0, 0, 0, 2, 0, 0],
+      "splits": [{ "at": "split", "lane": 2, "angle": 45 }],
+      "merges": [{ "at": "join", "lane": 0, "angle": 45 }]
+    },
+    {
+      "id": "museum-branch",
+      "color": "#DC2626",
+      "stations": ["central", "museum", "join"],
+      "lanes": [0, -2, 0],
+      "splits": [{ "at": "central", "lane": -2, "angle": 45 }],
+      "merges": [{ "at": "join", "lane": 0, "angle": 45 }]
+    }
+  ]
+}

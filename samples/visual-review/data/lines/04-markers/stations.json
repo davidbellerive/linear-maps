@@ -1,0 +1,22 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 04",
+  "network": {
+    "red-line": { "label": "Red Line", "short_label": "R", "color": "#D30F1D" },
+    "gold-line": { "label": "Gold Line", "short_label": "G", "color": "#8F7200" },
+    "express": { "label": "Express", "color": "#0F766E" }
+  },
+  "stations": {
+    "west": { "label": "West" },
+    "central": {
+      "label": "Central",
+      "connections": ["red-line", "gold-line", "express"],
+      "icons": ["bus", "airport", { "key": "ferry", "scale": 1.25 }]
+    },
+    "east": {
+      "label": "East",
+      "connections": ["red-line"],
+      "icons": ["tram", { "key": "transfer", "scale": 0.85 }]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "line": "merge-line",
+  "layout": {
+    "baseAngle": 45,
+    "laneOffset": 2,
+    "trunkStyle": "neutral"
+  },
+  "paths": [
+    {
+      "id": "upper-route",
+      "color": "#2563EB",
+      "stations": ["north", "junction", "east"],
+      "lanes": [-2, 0, 0],
+      "merges": [{ "at": "junction", "lane": 0, "angle": 45 }]
+    },
+    {
+      "id": "lower-route",
+      "color": "#DC2626",
+      "stations": ["south", "junction", "east"],
+      "lanes": [2, 0, 0],
+      "merges": [{ "at": "junction", "lane": 0, "angle": 45 }]
+    }
+  ]
+}

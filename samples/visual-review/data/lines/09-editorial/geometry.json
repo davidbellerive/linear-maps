@@ -1,0 +1,42 @@
+{
+  "line": "editorial-line",
+  "layout": {
+    "baseAngle": 45,
+    "laneOffset": 2,
+    "trunkStyle": "neutral"
+  },
+  "stationPositions": [
+    { "station": "west", "column": 0, "lane": 0 },
+    { "station": "a", "column": 2, "lane": 0 },
+    { "station": "b", "column": 3, "lane": 0 },
+    { "station": "c", "column": 7, "lane": 0 },
+    { "station": "join", "column": 8, "lane": 0 },
+    { "station": "east", "column": 11, "lane": 0 },
+    { "station": "upper", "column": 4, "lane": -2 },
+    { "station": "lower", "column": 5, "lane": 2 }
+  ],
+  "paths": [
+    {
+      "id": "main-line",
+      "color": "#2563EB",
+      "stations": ["west", "a", "b", "c", "join", "east"],
+      "lanes": [0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "upper-branch",
+      "color": "#7C3AED",
+      "stations": ["west", "a", "upper", "join", "east"],
+      "lanes": [0, 0, -2, 0, 0],
+      "splits": [{ "at": "a", "lane": -2, "angle": 45 }],
+      "merges": [{ "at": "join", "lane": 0, "angle": 45 }]
+    },
+    {
+      "id": "lower-branch",
+      "color": "#DC2626",
+      "stations": ["west", "a", "b", "lower", "c", "east"],
+      "lanes": [0, 0, 0, 2, 0, 0],
+      "splits": [{ "at": "b", "lane": 2, "angle": 45 }],
+      "merges": [{ "at": "c", "lane": 0, "angle": 45 }]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseInlineStation } from '../../src/data/load.js';
 import { resolveLayoutConfig } from '../../src/config/resolve.js';
-import { defaultLinearConfig, layoutStationMarkers, wrapLabel } from '../../src/layout/linear.js';
+import { defaultLinearConfig, layoutStationMarkers, makeHeader, wrapLabel } from '../../src/layout/linear.js';
 import type { ResolvedLine, ResolvedStation } from '../../src/data/types.js';
 import type { TextMeasurer } from '../../src/layout/types.js';
 
@@ -68,6 +68,20 @@ describe('label and icon behavior', () => {
       const right = row[row.length - 1]!.center.x + row[row.length - 1]!.size / 2;
       expect((left + right) / 2).toBeCloseTo(100, 2);
     }
+  });
+
+  it('expands all supported title and subtitle template tokens', () => {
+    const templated = {
+      ...line,
+      years: '2026',
+      presentation: {
+        titleTemplate: '{id} {name} {years_paren}',
+        subtitleTemplate: '{system} {region} {name} {id} {years}',
+      },
+    };
+    const header = makeHeader(templated, measure, defaultLinearConfig);
+    expect(header.title?.text).toBe('test Test  (2026)');
+    expect(header.subtitle?.text).toBe('Test Test Test test 2026');
   });
 
   it('validates icon scale bounds in the presentation schema', async () => {

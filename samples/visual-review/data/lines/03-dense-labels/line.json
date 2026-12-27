@@ -1,0 +1,17 @@
+{
+  "id": "dense-labels-line",
+  "line_name": "03 Dense Multilingual Labels",
+  "color": "#7C3AED",
+  "stations": ["west", "parliament", "central", "museum", "university", "east"],
+  "presentation": {
+    "width": 1800,
+    "minHeight": 400,
+    "baselineY": 200,
+    "paddingX": 110,
+    "labelMode": "horizontal",
+    "labelFontSize": 18,
+    "labelLineHeight": 22,
+    "showFooter": false,
+    "subtitleTemplate": "Explicit rows, long labels, and deterministic intersection adjustment"
+  }
+}

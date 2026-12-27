@@ -1,0 +1,15 @@
+{
+  "system": "Visual Review",
+  "region": "Scenario 09",
+  "network": {},
+  "stations": {
+    "west": { "label": "West" },
+    "a": { "label": "A" },
+    "b": { "label": "B" },
+    "c": { "label": "C" },
+    "upper": { "label": "Upper" },
+    "lower": { "label": "Lower" },
+    "join": { "label": "Join" },
+    "east": { "label": "East" }
+  }
+}

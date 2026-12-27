@@ -1,0 +1,31 @@
+{
+  "line": "directions-line",
+  "layout": {
+    "baseAngle": 45,
+    "laneOffset": 2,
+    "trunkStyle": "neutral"
+  },
+  "paths": [
+    {
+      "id": "main-line",
+      "color": "#2563EB",
+      "stations": ["west", "split-a", "split-b", "north"],
+      "lanes": [0, 0, 0, -2],
+      "splits": [{ "at": "split-b", "lane": -2, "angle": 45 }]
+    },
+    {
+      "id": "lower-branch",
+      "color": "#DC2626",
+      "stations": ["west", "split-a", "south"],
+      "lanes": [0, 0, 2],
+      "splits": [{ "at": "split-a", "lane": 2, "angle": 45 }]
+    },
+    {
+      "id": "east-branch",
+      "color": "#059669",
+      "stations": ["west", "split-a", "split-b", "east"],
+      "lanes": [0, 0, 0, 2],
+      "splits": [{ "at": "split-b", "lane": 2, "angle": 45 }]
+    }
+  ]
+}
