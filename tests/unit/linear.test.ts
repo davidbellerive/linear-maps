@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateLinearLayout, defaultLinearConfig, type TextMeasurer } from '../../src/layout/linear.js';
+import { calculateLinearLayout, defaultLinearConfig, wrapLabel, type TextMeasurer } from '../../src/layout/linear.js';
 import { calculateLinearGeometry } from '../../src/geometry/linear.js';
 import { resolveLayoutConfig } from '../../src/config/resolve.js';
 import type { ResolvedLine } from '../../src/data/types.js';
@@ -47,6 +47,10 @@ describe('linear geometry and layout', () => {
     expect(label.position.x).toBe(layout.stations[1]!.x + defaultLinearConfig.labelXOffset + 7);
     expect(label.position.y).toBe(layout.baseline.y - defaultLinearConfig.stationRadius - defaultLinearConfig.labelClearance + 11);
     expect(label.rotation).toBe(30);
+  });
+
+  it('keeps a single-row candidate when automatic wrapping cannot split it', () => {
+    expect(wrapLabel('Central', 1000, 2, measure, defaultLinearConfig)).toEqual(['Central']);
   });
 
   it('is deterministic', () => {
