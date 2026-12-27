@@ -2,7 +2,11 @@
   "id": "fork-line",
   "line_name": "05 Simple Fork",
   "color": "#2563EB",
-  "stations": ["west", "junction", "north"],
+  "stations": [
+    "west",
+    "junction",
+    "north"
+  ],
   "presentation": {
     "width": 1500,
     "minHeight": 620,
@@ -10,6 +14,11 @@
     "paddingX": 120,
     "labelMode": "horizontal",
     "showFooter": false,
-    "subtitleTemplate": "Two paths sharing infrastructure before a simple fork"
+    "subtitleTemplate": "Two paths sharing infrastructure before a simple fork",
+    "labels": {
+      "junction": {
+        "yOffset": -35
+      }
+    }
   }
 }

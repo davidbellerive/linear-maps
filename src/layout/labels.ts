@@ -135,6 +135,16 @@ export function layoutStationLabel(
     y: anchorY + config.labelYOffset + (station.overrides.yOffset ?? 0),
   };
   const rowOffsetY = rowOffsets(rows, side, config);
+  const localBounds = unionBounds(rows.map((text, index) => {
+    const metrics = measure.measure(text, config.labelFontSize);
+    const rowOffset = rowOffsetY[index] ?? 0;
+    return {
+      left: metrics.left * SCALE_X,
+      top: rowOffset - metrics.ascent * SCALE_Y,
+      right: (metrics.left + metrics.width) * SCALE_X,
+      bottom: rowOffset + (metrics.height - metrics.ascent) * SCALE_Y,
+    };
+  }))!;
   return {
     stationId: station.id,
     lines: rows,
@@ -147,6 +157,7 @@ export function layoutStationLabel(
     rowOffsetY,
     side,
     bounds: labelBounds(rows, position, rotation, measure, config, rowOffsetY),
+    localBounds,
   };
 }
 
