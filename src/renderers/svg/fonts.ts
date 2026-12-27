@@ -6,7 +6,14 @@ import type { TextMetrics } from '../../layout/linear.js';
 
 export interface FontOutline { readonly path: Path; readonly metrics: TextMetrics }
 
-const bundledFontDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../assets/fonts');
+const moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
+// Source execution finds repository assets three levels above this module.
+// Compiled execution finds packaged assets there too, or the checkout's root
+// assets as a fallback when running directly from dist/.
+export const bundledFontDirectories = [
+  path.resolve(moduleDirectory, '../../../assets/fonts'),
+  path.resolve(moduleDirectory, '../../../../assets/fonts'),
+] as const;
 
 export class FontLibrary {
   private readonly fonts = new Map<string, Font>();
@@ -21,7 +28,9 @@ export class FontLibrary {
   }
 
   get fontSource(): string {
-    return this.loadedDirectory === bundledFontDirectory ? 'bundled Liberation Sans' : 'project font overrides';
+    return bundledFontDirectories.includes(this.loadedDirectory as typeof bundledFontDirectories[number])
+      ? 'bundled Liberation Sans'
+      : 'project font overrides';
   }
 
   load(bold = false): Font {
@@ -30,9 +39,7 @@ export class FontLibrary {
     if (existing) return existing;
     const filename = bold ? 'LiberationSans-Bold.ttf' : 'LiberationSans-Regular.ttf';
     const projectPath = path.join(this.fontDirectory, filename);
-    const candidates = this.fontDirectory === bundledFontDirectory
-      ? [projectPath]
-      : [projectPath, path.join(bundledFontDirectory, filename)];
+    const candidates = [projectPath, ...bundledFontDirectories.map((directory) => path.join(directory, filename))];
     let lastError: unknown;
     for (const filePath of candidates) {
       try {
