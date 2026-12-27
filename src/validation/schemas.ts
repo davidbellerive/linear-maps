@@ -59,17 +59,38 @@ export const geometrySplitSchema = z.object({
   at: identifierSchema,
   direction: z.enum(['up', 'down']).optional(),
   angle: angleSchema.optional(),
+  /** Explicit signed lane for the station immediately after this split. */
+  lane: z.number().int().finite().optional(),
+}).strict();
+export const geometryMergeSchema = z.object({
+  at: identifierSchema,
+  angle: angleSchema.optional(),
+  /** Explicit signed lane at the merge station. Defaults to the trunk lane 0. */
+  lane: z.number().int().finite().optional(),
+}).strict();
+export const geometryStationPositionSchema = z.object({
+  station: identifierSchema,
+  /** Optional global zero-based horizontal column for this shared station. */
+  column: z.number().int().nonnegative().optional(),
+  /** Optional signed lane shared by every route through this station. */
+  lane: z.number().int().finite().optional(),
 }).strict();
 export const geometryPathSchema = z.object({
   id: identifierSchema,
   color: colorSchema,
   stations: z.array(identifierSchema).min(2),
   splits: z.array(geometrySplitSchema).optional(),
+  merges: z.array(geometryMergeSchema).optional(),
+  /** Optional explicit signed lane for every station on this path. */
+  lanes: z.array(z.number().int().finite()).optional(),
 }).strict().superRefine((path, context) => {
   const seen = new Set<string>();
   for (const [index, id] of path.stations.entries()) {
     if (seen.has(id)) context.addIssue({ code: 'custom', path: ['stations', index], message: `Duplicate station ID '${id}' in geometry path` });
     seen.add(id);
+  }
+  if (path.lanes && path.lanes.length !== path.stations.length) {
+    context.addIssue({ code: 'custom', path: ['lanes'], message: 'lanes must have one entry per station' });
   }
   const splitStations = new Set<string>();
   for (const [index, split] of (path.splits ?? []).entries()) {
@@ -80,16 +101,41 @@ export const geometryPathSchema = z.object({
     if (splitStations.has(split.at)) context.addIssue({ code: 'custom', path: ['splits', index, 'at'], message: `Duplicate split at station '${split.at}'` });
     splitStations.add(split.at);
   }
+  const mergeStations = new Set<string>();
+  for (const [index, merge] of (path.merges ?? []).entries()) {
+    const stationIndex = path.stations.indexOf(merge.at);
+    if (stationIndex <= 0) {
+      context.addIssue({ code: 'custom', path: ['merges', index, 'at'], message: `Merge station '${merge.at}' must occur after the first station` });
+    }
+    if (mergeStations.has(merge.at)) {
+      context.addIssue({ code: 'custom', path: ['merges', index, 'at'], message: `Duplicate merge at station '${merge.at}'` });
+    }
+    mergeStations.add(merge.at);
+  }
 });
 export const geometrySchema = z.object({
   line: identifierSchema.optional(),
   layout: geometryLayoutSchema.optional(),
+  /** Optional station placement overrides for shared or non-aligned stations. */
+  stationPositions: z.array(geometryStationPositionSchema).optional(),
   paths: z.array(geometryPathSchema).min(2),
 }).strict().superRefine((geometry, context) => {
   const ids = new Set<string>();
+  const stationIds = new Set<string>();
   for (const [index, path] of geometry.paths.entries()) {
     if (ids.has(path.id)) context.addIssue({ code: 'custom', path: ['paths', index, 'id'], message: `Duplicate geometry path ID '${path.id}'` });
     ids.add(path.id);
+    for (const station of path.stations) stationIds.add(station);
+  }
+  const positionedStations = new Set<string>();
+  for (const [index, position] of (geometry.stationPositions ?? []).entries()) {
+    if (!stationIds.has(position.station)) {
+      context.addIssue({ code: 'custom', path: ['stationPositions', index, 'station'], message: `Unknown station '${position.station}'` });
+    }
+    if (positionedStations.has(position.station)) {
+      context.addIssue({ code: 'custom', path: ['stationPositions', index], message: `Duplicate station position for '${position.station}'` });
+    }
+    positionedStations.add(position.station);
   }
 });
 
@@ -166,3 +212,5 @@ export type LabelOverride = z.infer<typeof labelOverrideSchema>;
 export type Geometry = z.infer<typeof geometrySchema>;
 export type GeometryPathDefinition = z.infer<typeof geometryPathSchema>;
 export type GeometrySplit = z.infer<typeof geometrySplitSchema>;
+export type GeometryMerge = z.infer<typeof geometryMergeSchema>;
+export type GeometryStationPosition = z.infer<typeof geometryStationPositionSchema>;
