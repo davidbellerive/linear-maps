@@ -57,9 +57,20 @@ Use explicit rows with `~` when the editorial break is known. Automatic wrapping
 
 ## Defaults and minimal configuration
 
-The renderer supplies defaults for canvas, route stroke, station markers, labels, markers, and header/footer layout. The starter project created by `init` makes the common horizontal-label choice explicit and provides a usable canvas configuration.
+A line with no `presentation` object uses simple defaults: horizontal labels, a 1200 by 240 minimum canvas, and only the line-name title. No subtitle or footer is added automatically. A populated presentation retains the established legacy defaults, so existing production configurations do not change appearance.
 
-Existing production configurations retain their established defaults. Changing renderer defaults would change existing output, so new configuration guidance should name the fields rather than silently changing them.
+For a minimal map, the line definition can be just:
+
+```json
+{
+  "id": "blue-line",
+  "line_name": "Blue Line",
+  "color": "#2563EB",
+  "stations": ["central", "museum"]
+}
+```
+
+The starter project created by `init` makes the common settings explicit and provides a usable canvas configuration. Use `labelMode: "horizontal"` when you want to override another default. Existing production configurations retain their established defaults; changing renderer defaults would change existing output, so custom presentations should name the fields they need.
 
 ## Reserved and unsupported fields
 
