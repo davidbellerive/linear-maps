@@ -29,6 +29,8 @@ describe('linear geometry and layout', () => {
     expect(geometry.stations.map((point) => point.x)).toEqual([100, 500, 900]);
     const layout = calculateLinearLayout(line, measure);
     expect(layout.labels[0]!.position.y).toBeLessThan(layout.baseline.y);
+    expect(layout.labels.every((label) => label.rotation === 0)).toBe(true);
+    expect(layout.width).toBe(1200);
     expect(layout.labels[1]!.lines).toEqual(['Beta', 'Béta']);
   });
 
