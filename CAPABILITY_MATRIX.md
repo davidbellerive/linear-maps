@@ -30,7 +30,8 @@ Status meanings:
 | Geometry | `layout.laneOffset` | Implemented | Controls lane separation within geometry constraints. |
 | Geometry | `layout.laneXJoinLength` | Implemented | Controls the horizontal lead after a split. |
 | Geometry | `layout.centerTrunk` | Implemented | Controls trunk-centering behavior in geometry layout. |
-| Geometry | `layout.trunkStyle` | Implemented | `neutral` uses a neutral shared trunk; `stacked` retains separate coloured paths with offsets. |
+| Geometry | `layout.trunkStyle` | Implemented | `neutral` uses a neutral shared trunk; `stacked` retains separate coloured paths with endpoint-preserving interior offsets. |
+| Geometry | Route continuity | Implemented | Each colored route remains one connected polyline through shared and branch-only sections; disconnected route IDs are reported by `diagnose`. |
 | Geometry | Intermediate Bézier control points | Planned | Not in the current schema or renderer. Do not infer support from the presence of generic route points. |
 | Presentation | Canvas `width`, `minHeight`, `baselineY`, `paddingX` | Implemented | Used by layout configuration and final artboard calculation. |
 | Presentation | `lineStroke`, `stationRadius`, `stationStroke` | Implemented | Controls route and station marker styling. |

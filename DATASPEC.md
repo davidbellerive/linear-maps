@@ -325,7 +325,7 @@ Each path may define `lanes`, an integer signed lane for every station. Lane `0`
 }
 ```
 
-Shared identical segments render once as a neutral trunk. `layout.trunkStyle` may be `neutral` or `stacked`; stacked shared segments retain their individual path colours with a small offset.
+Shared identical segments render once as a neutral trunk. `layout.trunkStyle` may be `neutral` or `stacked`; stacked routes retain their individual path colours with endpoint-preserving offsets in the shared interiors. Station anchors remain fixed, so each colored route remains one continuous polyline through shared and branch-only sections. Adjacent stacked routes are separated by more than the route stroke width. A route split into disconnected SVG paths is a continuity defect and is reported by `diagnose`.
 
 ## Validation and renderer boundaries
 

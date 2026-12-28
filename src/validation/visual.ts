@@ -8,7 +8,7 @@ import type { LabelLayout, LinearLayout } from '../layout/types.js';
 
 export type VisualIssueKind =
   | 'label-route' | 'label-marker' | 'label-station'
-  | 'marker-station' | 'marker-route' | 'canvas-overflow';
+  | 'marker-station' | 'marker-route' | 'canvas-overflow' | 'route-continuity';
 
 export interface VisualIssue {
   readonly kind: VisualIssueKind;
@@ -58,6 +58,20 @@ export function inspectVisualLayout(layout: LinearLayout): VisualIssue[] {
   }];
   const labels = layout.labels.map((label) => ({ label, polygon: labelPolygon(label) }));
   const markers = layout.markers.map((marker) => ({ marker, bounds: markerBounds(marker), polygon: rectanglePolygon(markerBounds(marker)) }));
+  const routeOccurrences = new Map<string, number>();
+  for (const route of routes) {
+    if (route.id.startsWith('trunk-')) continue;
+    routeOccurrences.set(route.id, (routeOccurrences.get(route.id) ?? 0) + 1);
+  }
+  for (const [routeId, count] of routeOccurrences) {
+    if (count < 2) continue;
+    const route = routes.find((candidate) => candidate.id === routeId)!;
+    issues.push({
+      kind: 'route-continuity', element: `route:${routeId}`, conflict: 'disconnected-paths', location: route.points[0]!,
+      message: `Route ${routeId} is split into ${count} disconnected SVG paths`,
+      remedy: 'Keep each colored route as one continuous polyline through every station and shared-section transition.',
+    });
+  }
 
   for (const { label, polygon } of labels) {
     const name = labelName(label);
