@@ -212,6 +212,8 @@ A line file has this shape:
 
 All presentation fields are optional and the object is strict. Numeric values must be finite; the table below states additional positivity or non-negativity constraints.
 
+Defaults depend on whether a line declares a `presentation` object. A line with no `presentation` at all uses simple defaults: `width` `1200`, `minHeight` `240`, `paddingX` `120`, `baselineY` `150`, horizontal labels, a smaller title, no automatic subtitle, and no automatic footer. A line with any populated `presentation` object keeps the established legacy defaults shown in the tables below, so existing production configurations do not change appearance. The tables state the legacy defaults.
+
 ### Canvas and route
 
 | Field | Type | Default | Current behavior |

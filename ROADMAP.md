@@ -18,7 +18,7 @@ Next work:
 
 - Audit every schema field against `CAPABILITY_MATRIX.md` and remove or clarify unsupported documentation.
 - Add validation for configurations that are syntactically valid but visually impossible or misleading.
-- Preserve regression coverage for advanced geometry, including connector arrival at declared merge stations.
+- Preserve regression coverage for advanced geometry, including connector arrival at declared merge stations and stacked offsets that stay stable across intermediate shared stations.
 - Keep generation deterministic and protected output paths unchanged.
 
 Definition of done: the active implementation, schema, tests, and capability matrix agree; production data and `rfc-maps/` remain unchanged.
@@ -71,13 +71,19 @@ Definition of done: representative samples are visually inspected, limitations a
 
 Goal: keep simple maps simple while making complex configuration approachable.
 
+Completed:
+
+- Five-minute first-map workflow with `init`, `diagnose`, and `generate`, including in-project commands in the starter guide.
+- Simple horizontal defaults for a line with no `presentation` object; populated configurations keep legacy defaults.
+- Runnable sample library with per-scenario explanations and a reproducible ten-scenario visual review command.
+- Source-aware validation and diagnostic errors.
+
 Next work:
 
-- Expand the runnable sample library and explain which scenario each one demonstrates.
-- Improve validation errors with source paths and actionable correction guidance.
-- Clarify configuration precedence and reserved fields in `DATASPEC.md`.
-- Make visual sample generation and image review reproducible with one command or documented script.
-- Keep the minimal two-station example as a compatibility baseline.
+- Review dense labels and marker stacks at rendered size and record findings in the visual review notes.
+- Improve label and marker collision behavior only where samples demonstrate a reproducible problem.
+- Evaluate icon and marker placement controls without duplicating existing presentation configuration.
+- Document optical alignment and colour-independent differentiation in editorial reviews.
 
 Do not add authoring interfaces or a general drawing editor unless a separate product requirement justifies them.
 
