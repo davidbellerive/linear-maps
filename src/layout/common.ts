@@ -71,16 +71,17 @@ export function makeHeader(
     .replaceAll('{years_paren}', line.years ? ` (${line.years})` : '')
     .replaceAll('{years}', line.years);
   const titleText = presentation.titleTemplate ? apply(presentation.titleTemplate) : line.name;
+  const minimal = Object.keys(presentation).length === 0;
   const subtitleText = presentation.subtitleTemplate
     ? apply(presentation.subtitleTemplate)
-    : `${line.system} • ${line.region}${line.years ? ` • ${line.years}` : ''}`;
+    : minimal ? undefined : `${line.system} • ${line.region}${line.years ? ` • ${line.years}` : ''}`;
   return {
     title: presentation.showTitle === false
       ? undefined
       : makeText(titleText, { x: 14, y: config.titleTop + config.titleFontSize }, config.titleFontSize, true, '#000000', measure, 0.88, 1.05),
     subtitle: presentation.showSubtitle === false
       ? undefined
-      : makeText(subtitleText, { x: 14, y: config.subtitleTop + config.subtitleFontSize }, config.subtitleFontSize, false, '#5A5A5A', measure),
+      : subtitleText ? makeText(subtitleText, { x: 14, y: config.subtitleTop + config.subtitleFontSize }, config.subtitleFontSize, false, '#5A5A5A', measure) : undefined,
   };
 }
 
@@ -90,7 +91,7 @@ export function makeFooter(
   config: LinearLayoutConfig,
   height: number,
 ): TextLayout {
-  const text = line.presentation.footerText ?? 'Rail Fans Canada — 2026';
+  const text = line.presentation.footerText ?? (Object.keys(line.presentation).length === 0 ? '' : 'Rail Fans Canada — 2026');
   const metrics = measure.measure(text, config.footerFontSize);
   const x = (config.width - metrics.width) / 2;
   return {
@@ -136,9 +137,9 @@ export function finalizeLayout(
   ])!;
   const header = makeHeader(line, measure, config);
   const headerBottom = Math.max(header.title?.bounds.bottom ?? 0, header.subtitle?.bounds.bottom ?? 0);
-  const footerText = line.presentation.footerText ?? 'Rail Fans Canada — 2026';
+  const footerText = line.presentation.footerText ?? (Object.keys(line.presentation).length === 0 ? '' : 'Rail Fans Canada — 2026');
   const footerMetrics = measure.measure(footerText, config.footerFontSize);
-  const footerVisible = line.presentation.showFooter !== false;
+  const footerVisible = line.presentation.showFooter !== false && footerText.length > 0;
   const footerSpace = footerVisible ? footerMetrics.height + config.footerBottom : 0;
   const topMargin = headerBottom + config.contentGap;
   let height: number;

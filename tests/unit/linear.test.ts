@@ -19,6 +19,10 @@ const line: ResolvedLine = {
   presentation: {}, network: {}, sourceFile: 'test.json', registryFile: 'stations.json',
 };
 
+function layoutStationX(layout: ReturnType<typeof calculateLinearLayout>, index: number): number {
+  return layout.stations[index]!.x;
+}
+
 describe('linear geometry and layout', () => {
   it('spaces stations evenly and keeps labels above the baseline', () => {
     const geometry = calculateLinearGeometry(3, { width: 1000, paddingX: 100, baselineY: 200 });
@@ -51,6 +55,21 @@ describe('linear geometry and layout', () => {
 
   it('keeps a single-row candidate when automatic wrapping cannot split it', () => {
     expect(wrapLabel('Central', 1000, 2, measure, defaultLinearConfig)).toEqual(['Central']);
+  });
+
+  it('uses simple horizontal defaults only for an empty presentation', () => {
+    const simple = calculateLinearLayout(line, measure, resolveLayoutConfig({}));
+    expect(simple.labels.every((label) => label.rotation === 0)).toBe(true);
+    expect(simple.labels.every((label) => label.position.x >= layoutStationX(simple, 0))).toBe(true);
+    expect(simple.height).toBeLessThan(300);
+    expect(simple.subtitle).toBeUndefined();
+    expect(simple.footerVisible).toBe(false);
+
+    const legacyLine: ResolvedLine = { ...line, presentation: { labelMode: 'angled' } };
+    const legacy = calculateLinearLayout(legacyLine, measure, resolveLayoutConfig(legacyLine.presentation));
+    expect(legacy.labels[0]!.rotation).toBe(defaultLinearConfig.labelRotation);
+    expect(legacy.labels[0]!.position.x).toBe(legacy.stations[0]!.x + defaultLinearConfig.labelXOffset);
+    expect(legacy.footerVisible).not.toBe(false);
   });
 
   it('is deterministic', () => {

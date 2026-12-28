@@ -1,50 +1,53 @@
 import type { LinePresentation } from '../validation/schemas.js';
 import type { LinearLayoutConfig } from '../layout/types.js';
-import { defaultLayoutConfig } from './defaults.js';
+import { defaultLayoutConfig, simpleLayoutConfig } from './defaults.js';
 
 export function resolveLayoutConfig(presentation: LinePresentation = {}): LinearLayoutConfig {
-  const stationRadius = presentation.stationRadius ?? defaultLayoutConfig.stationRadius;
+  // Preserve the established defaults for existing, populated configurations.
+  // A completely empty presentation is the new-author case and starts simple.
+  const defaults = Object.keys(presentation).length === 0 ? simpleLayoutConfig : defaultLayoutConfig;
+  const stationRadius = presentation.stationRadius ?? defaults.stationRadius;
   const baseIconSize = presentation.iconSize
     ?? (presentation.iconSizeRatio === undefined
-      ? defaultLayoutConfig.iconSize
+      ? defaults.iconSize
       : stationRadius * 2 * presentation.iconSizeRatio);
   return {
-    ...defaultLayoutConfig,
-    width: presentation.width ?? defaultLayoutConfig.width,
-    minHeight: presentation.minHeight ?? defaultLayoutConfig.minHeight,
-    paddingX: presentation.paddingX ?? defaultLayoutConfig.paddingX,
-    baselineY: presentation.baselineY ?? defaultLayoutConfig.baselineY,
-    lineStroke: presentation.lineStroke ?? defaultLayoutConfig.lineStroke,
+    ...defaults,
+    width: presentation.width ?? defaults.width,
+    minHeight: presentation.minHeight ?? defaults.minHeight,
+    paddingX: presentation.paddingX ?? defaults.paddingX,
+    baselineY: presentation.baselineY ?? defaults.baselineY,
+    lineStroke: presentation.lineStroke ?? defaults.lineStroke,
     stationRadius,
-    stationStroke: presentation.stationStroke ?? defaultLayoutConfig.stationStroke,
-    labelFontSize: presentation.labelFontSize ?? defaultLayoutConfig.labelFontSize,
-    labelLineHeight: presentation.labelLineHeight ?? defaultLayoutConfig.labelLineHeight,
-    labelClearance: presentation.labelClearance ?? defaultLayoutConfig.labelClearance,
+    stationStroke: presentation.stationStroke ?? defaults.stationStroke,
+    labelFontSize: presentation.labelFontSize ?? defaults.labelFontSize,
+    labelLineHeight: presentation.labelLineHeight ?? defaults.labelLineHeight,
+    labelClearance: presentation.labelClearance ?? defaults.labelClearance,
     labelRotation: presentation.labelRotation
       ?? (presentation.labelMode === 'vertical'
         ? 90
         : presentation.labelMode === 'horizontal'
           ? 0
-          : defaultLayoutConfig.labelRotation + (presentation.labelTilt ?? 0)),
-    labelXOffset: (presentation.labelXOffset ?? 0) + defaultLayoutConfig.labelXOffset,
-    labelYOffset: presentation.labelYOffset ?? defaultLayoutConfig.labelYOffset,
-    connectionSize: presentation.connectionSize ?? defaultLayoutConfig.connectionSize,
+          : defaults.labelRotation + (presentation.labelTilt ?? 0)),
+    labelXOffset: (presentation.labelXOffset ?? 0) + defaults.labelXOffset,
+    labelYOffset: presentation.labelYOffset ?? defaults.labelYOffset,
+    connectionSize: presentation.connectionSize ?? defaults.connectionSize,
     iconSize: baseIconSize,
-    iconBaseScale: presentation.iconBaseScale ?? defaultLayoutConfig.iconBaseScale,
-    iconMinScale: presentation.iconMinScale ?? defaultLayoutConfig.iconMinScale,
-    iconMaxScale: presentation.iconMaxScale ?? defaultLayoutConfig.iconMaxScale,
+    iconBaseScale: presentation.iconBaseScale ?? defaults.iconBaseScale,
+    iconMinScale: presentation.iconMinScale ?? defaults.iconMinScale,
+    iconMaxScale: presentation.iconMaxScale ?? defaults.iconMaxScale,
     iconGapX: presentation.iconXGap === undefined
-      ? defaultLayoutConfig.iconGapX
+      ? defaults.iconGapX
       : baseIconSize * presentation.iconXGap,
     iconGapY: presentation.iconYGap === undefined
-      ? defaultLayoutConfig.iconGapY
+      ? defaults.iconGapY
       : baseIconSize * presentation.iconYGap,
     iconYOffset: presentation.iconYOffset === undefined
-      ? defaultLayoutConfig.iconGapY
+      ? defaults.iconGapY
       : baseIconSize * presentation.iconYOffset,
     iconSpacing: presentation.iconYGap === undefined
-      ? defaultLayoutConfig.iconSpacing
+      ? defaults.iconSpacing
       : baseIconSize * presentation.iconYGap,
-    iconMaxPerRow: presentation.maxIconsPerRow ?? defaultLayoutConfig.iconMaxPerRow,
+    iconMaxPerRow: presentation.maxIconsPerRow ?? defaults.iconMaxPerRow,
   };
 }

@@ -1,5 +1,42 @@
 import type { LinearLayoutConfig } from '../layout/types.js';
 
+/** Minimal defaults for a line with no presentation object. */
+export const simpleLayoutConfig: LinearLayoutConfig = {
+  width: 1200,
+  minHeight: 240,
+  paddingX: 120,
+  baselineY: 150,
+  lineStroke: 8,
+  stationRadius: 10,
+  stationStroke: 3,
+  labelFontSize: 17,
+  labelLineHeight: 20,
+  labelClearance: 5,
+  labelRotation: 0,
+  labelXOffset: 0,
+  labelYOffset: 0,
+  connectionSize: 18,
+  connectionGap: 6,
+  connectionSpacing: 3,
+  iconSize: 18,
+  iconGapX: 4,
+  iconGapY: 6,
+  iconSpacing: 4,
+  iconMaxPerRow: 3,
+  iconBaseScale: 1,
+  iconMinScale: 0.5,
+  iconMaxScale: 3,
+  iconYOffset: 6,
+  titleFontSize: 36,
+  titleTop: 16,
+  subtitleFontSize: 18,
+  subtitleTop: 64,
+  footerFontSize: 14,
+  footerBottom: 3,
+  contentGap: 10,
+};
+
+/** Established defaults retained for backward-compatible populated presentations. */
 export const defaultLayoutConfig: LinearLayoutConfig = {
   width: 1500,
   minHeight: 263,

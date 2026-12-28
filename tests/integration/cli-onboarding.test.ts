@@ -71,6 +71,11 @@ describe('CLI onboarding', () => {
     const initial = await generate();
     expect(initial).toContain('<title>Station central</title>');
     expect(initial).not.toContain('assets/fonts');
+    const local = await execute(process.execPath, [tsx, cli, 'generate', '--root', '.'], { cwd: project });
+    expect(local.stdout).toContain('Generated 1 SVG file(s)');
+    expect(await readFile(path.join(project, 'dist/svg/Example Transit/Blue Line.svg'), 'utf8')).toContain('<title>Station central</title>');
+    const nextSteps = await readFile(path.join(project, 'NEXT-STEPS.md'), 'utf8');
+    expect(nextSteps).toContain('cd /path/to/my-first-map');
 
     registry.stations.central.label = 'Central Station~Gare centrale';
     registry.stations.airport.label = 'Airport';
