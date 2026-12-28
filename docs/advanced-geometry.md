@@ -70,6 +70,8 @@ The `at` station must be in the path. A split must occur before the final statio
 
 Shared identical segments render once as a neutral trunk by default. With `trunkStyle: "stacked"`, each route keeps its colour and the shared interiors are separated while station anchors remain fixed. Each colored route should remain one connected polyline through shared and branch-only sections.
 
+Stacked offsets are computed per contiguous shared-section run. A route keeps one stable offset across intermediate shared stations and turns, and tapers back to the station only where its shared section starts or ends. Routes that continue through a station together therefore stay separated there instead of converging.
+
 `diagnose` reports disconnected colored route IDs and potential label, marker, station, route, and canvas collisions. These checks do not replace reviewing the rendered image at full size.
 
 ## Try the included example

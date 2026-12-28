@@ -2,7 +2,7 @@ import type { Geometry } from '../validation/schemas.js';
 import type { ResolvedLine, ResolvedStation } from '../data/types.js';
 import type { Bounds, Point } from './types.js';
 import { unionBounds } from './types.js';
-import { offsetSharedSegment, stackedSegmentAmount } from './continuity.js';
+import { stackedSegmentPoints } from './continuity.js';
 import { avoidLabelCollisions, layoutStationLabel } from '../layout/labels.js';
 import { layoutStationMarkers } from '../layout/markers.js';
 import { finalizeLayout } from '../layout/common.js';
@@ -258,6 +258,9 @@ function buildAdvancedGeometry(line: ResolvedLine, config: LinearLayoutConfig): 
       usesBySegment.set(key, uses);
     }
   });
+  const stacked = geometry.layout?.trunkStyle === 'stacked'
+    ? stackedSegmentPoints(geometry.paths, usesBySegment, segmentKey, config.lineStroke, minJoin)
+    : undefined;
   const renderedSegments: AdvancedSegment[] = [];
   geometry.paths.forEach((path, pathIndex) => {
     for (let index = 0; index < path.stations.length - 1; index++) {
@@ -272,12 +275,9 @@ function buildAdvancedGeometry(line: ResolvedLine, config: LinearLayoutConfig): 
       let points = use.points;
       let color = neutral ? '#000000' : path.color.toUpperCase();
       let groupId = neutral ? `trunk-${key}` : `path-${pathIndex}`;
-      if (shared && geometry.layout?.trunkStyle === 'stacked') {
-        // Shared routes remain parallel in the middle of a section, while
-        // their endpoints stay at the logical interchange stations.
-        points = offsetSharedSegment(points, stackedSegmentAmount(pathIndex, uses, config.lineStroke), minJoin);
-        groupId = `path-${pathIndex}`;
-      }
+      const stackedPoints = stacked?.get(pathIndex)?.get(key);
+      if (stackedPoints) points = [...stackedPoints];
+      if (shared && geometry.layout?.trunkStyle === 'stacked') groupId = `path-${pathIndex}`;
       renderedSegments.push({
         pathIndex,
         key,

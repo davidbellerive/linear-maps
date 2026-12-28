@@ -2,7 +2,7 @@ import type { Geometry, GeometryPathDefinition } from '../validation/schemas.js'
 import type { ResolvedLine, ResolvedStation } from '../data/types.js';
 import type { Bounds, Point } from './types.js';
 import { unionBounds } from './types.js';
-import { offsetSharedSegment, stackedSegmentAmount } from './continuity.js';
+import { stackedSegmentPoints } from './continuity.js';
 import { avoidLabelCollisions, layoutStationLabel } from '../layout/labels.js';
 import { layoutStationMarkers } from '../layout/markers.js';
 import { finalizeLayout } from '../layout/common.js';
@@ -177,6 +177,9 @@ function buildGeometry(line: ResolvedLine, config: LinearLayoutConfig): BuiltGeo
     }
   });
 
+  const stacked = layout.trunkStyle === 'stacked'
+    ? stackedSegmentPoints(paths, usesBySegment, segmentKey, config.lineStroke, minJoin)
+    : undefined;
   const segments: Segment[] = [];
   paths.forEach((path, pathIndex) => {
     for (let index = 0; index < path.stations.length - 1; index++) {
@@ -191,11 +194,9 @@ function buildGeometry(line: ResolvedLine, config: LinearLayoutConfig): BuiltGeo
       let points = use.points;
       let color = neutral ? '#000000' : path.color.toUpperCase();
       let groupId = neutral ? `trunk-${key}` : `path-${pathIndex}`;
-      if (shared && layout.trunkStyle === 'stacked') {
-        // Retain station anchors and offset only the shared interior.
-        points = offsetSharedSegment(points, stackedSegmentAmount(pathIndex, uses, config.lineStroke), minJoin);
-        groupId = `path-${pathIndex}`;
-      }
+      const stackedPoints = stacked?.get(pathIndex)?.get(key);
+      if (stackedPoints) points = [...stackedPoints];
+      if (shared && layout.trunkStyle === 'stacked') groupId = `path-${pathIndex}`;
       segments.push({ pathIndex, key, points, color, shared, groupId, order: pathIndex * 10000 + index });
     }
   });
