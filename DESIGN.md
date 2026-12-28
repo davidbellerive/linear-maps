@@ -26,6 +26,8 @@ Readers should first understand where they are and how to reach another station.
 
 A shared section should be visually distinct from a branch without losing the identities of the services using it. Neutral shared trunks, stacked colours, and explicit badges each make different trade-offs. The choice should be intentional and reviewed at full size.
 
+Line continuity is a first-class requirement. A colored route must remain one connected polyline through its stations, including transitions between shared and branch-only sections. Shared interiors remain parallel and separated when stacked, while station anchors stay fixed so branches join or leave at their declared stations. Station markers may cover small transition geometry at interchanges, but they must not conceal disconnected route geometry. Visual acceptance includes reviewing the rendered station transitions as well as checking SVG clipping.
+
 ### Labels and typography support reading
 
 Station labels should remain associated with their stations across long names, multilingual rows, and dense layouts. Explicit line breaks are often more reliable than automatic wrapping. Whitespace and consistent alignment matter as much as mathematical positioning.
