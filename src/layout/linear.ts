@@ -5,6 +5,7 @@ import { hasAdvancedGeometry, calculateAdvancedLayout } from '../geometry/advanc
 import { avoidLabelCollisions, labelBounds, layoutStationLabel, moveLabel } from './labels.js';
 import { layoutStationMarkers } from './markers.js';
 import { finalizeLayout, makeFooter, makeHeader, markerBounds, shifted, stationBounds } from './common.js';
+import { resolveLayoutConfig } from '../config/resolve.js';
 import { defaultLayoutConfig } from '../config/defaults.js';
 import type {
   LabelLayout,
@@ -25,7 +26,7 @@ export type { LabelLayout, LayoutOptions, LinearLayout, LinearLayoutConfig, Mark
 export function calculateLinearLayout(
   line: ResolvedLine,
   measure: TextMeasurer,
-  config: LinearLayoutConfig = defaultLayoutConfig,
+  config: LinearLayoutConfig = resolveLayoutConfig(line.presentation),
   options: LayoutOptions = {},
 ): LinearLayout {
   if (line.geometry && hasAdvancedGeometry(line.geometry)) return calculateAdvancedLayout(line, measure, config, options);
