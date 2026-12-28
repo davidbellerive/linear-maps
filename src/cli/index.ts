@@ -48,7 +48,7 @@ Global options:
   -V, --version   Show the package version
 
 Run 'linear-maps <command> --help' for command options and examples.
-Project guides: docs/getting-started.md and docs/tutorial.md
+Project guides: getting-started.md, tutorial.md, configuration.md, advanced-geometry.md, and showcase.md in the Linear Maps repository docs/ directory.
 `;
 
 const COMMAND_HELP: Readonly<Record<CliOptions['command'], CommandHelp>> = {
@@ -227,7 +227,7 @@ async function initializeProject(name: string): Promise<void> {
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'stations.json'), `${JSON.stringify(registry, null, 2)}\n`);
   await writeFile(path.join(directory, 'line.json'), `${JSON.stringify(line, null, 2)}\n`);
-  await writeFile(path.join(root, 'NEXT-STEPS.md'), `# Your first Linear Maps diagram\n\nGenerate it with:\n\n\`\`\`sh\nlinear-maps generate --root .\n# or, from the Linear Maps source checkout:\nnpm run generate -- --root .\n\`\`\`\n\nSVG output: dist/svg/Example Transit/Blue Line.svg\n\nEdit these files next:\n\n1. data/lines/demo/stations.json: station names and interchange connections.\n2. data/lines/demo/line.json: station order, line name, and colour.\n3. Add a station ID to stations.json and its line stations array to insert a stop.\n4. Add geometry.json beside line.json to define branches. See docs/advanced-geometry.md.\n\nFonts come from the Linear Maps renderer. To override them, place licensed Liberation Sans Regular and Bold TTFs in assets/fonts/.\n`);
+  await writeFile(path.join(root, 'NEXT-STEPS.md'), `# Your first Linear Maps diagram\n\nGenerate it with:\n\n\`\`\`sh\nlinear-maps generate --root .\n# or, from the Linear Maps source checkout with the project as --root:\nnpm run generate -- --root /path/to/my-first-map\n\`\`\`\n\nSVG output: dist/svg/Example Transit/Blue Line.svg\n\nEdit these files next:\n\n1. data/lines/demo/stations.json: station names and interchange connections.\n2. data/lines/demo/line.json: station order, line name, and colour.\n3. Add a station ID to stations.json and its line stations array to insert a stop.\n4. Add geometry.json beside line.json to define branches. See the Linear Maps repository docs/advanced-geometry.md guide.\n\nFonts come from the Linear Maps renderer. To override them, place licensed Liberation Sans Regular and Bold TTFs in assets/fonts/.\n`);
   console.log(`Created starter project '${root}'.`);
   console.log(`Edit ${path.join(directory, 'line.json')} and ${path.join(directory, 'stations.json')}.`);
   console.log(`Generate: linear-maps generate --root ${root}`);
