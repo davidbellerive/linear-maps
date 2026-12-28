@@ -12,7 +12,10 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: npm run build
+      - run: npm run package:smoke
       - run: npm run generate
       - run: npx playwright install --with-deps chromium
       - run: npm run visual
+      - run: npm run visual:samples
+      - run: npm run diagnose -- --root samples/visual-review
       - run: git diff --exit-code -- rfc-maps
